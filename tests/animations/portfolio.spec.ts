@@ -179,3 +179,20 @@ test("project captions choose the screenshot", async ({ page }) => {
   await expect(caption).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator(".shot-image img")).toHaveAttribute("alt", "The command palette");
 });
+
+test("the picture opens evenly with the scroll at every screen size", async ({ browser }) => {
+  test.setTimeout(60_000);
+  for (const [width, height] of [[320, 640], [390, 844], [844, 390], [768, 1024], [1920, 1080]]) {
+    const page = await browser.newPage({ viewport: { width, height } });
+    await page.goto("http://127.0.0.1:3100/");
+    await expect(page.locator(".loader-overlay")).toHaveCount(0);
+    const inset = () => page.locator("[data-hero-media]").evaluate(element => parseFloat(getComputedStyle(element).clipPath.slice(6)));
+    for (const [share, expected] of [[0, 50], [0.45, 25], [0.9, 0]]) {
+      await page.locator("[data-hero-scroll]").evaluate((element, share) => {
+        window.scrollTo({ top: element.getBoundingClientRect().top + scrollY + (element.clientHeight - innerHeight) * share, behavior: "instant" });
+      }, share);
+      await expect.poll(async () => Math.abs(await inset() - expected), { message: `${width}x${height} at ${share}` }).toBeLessThan(0.5);
+    }
+    await page.close();
+  }
+});

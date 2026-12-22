@@ -9,7 +9,7 @@ import { usePageTransition } from "@/components/ui/StaggeredColorTransition";
 import { useMediaQuery } from "@/lib/use-media-query";
 import { portfolioData } from "@/data/portfolio";
 import { useRef } from "react";
-import { motion, useScroll, useTransform, useSpring, useAnimationControls } from "framer-motion";
+import { motion, type MotionValue, useScroll, useTransform, useSpring, useAnimationControls } from "framer-motion";
 
 function HeroChar({
   char,
@@ -93,6 +93,26 @@ function HeroName({ name, visible }: { name: string; visible: boolean }) {
   );
 }
 
+/** The scene's headline. It is drawn in ink on the page and again in cream inside the picture. */
+function SceneTitle({ progress, still }: { progress: MotionValue<number>; still: boolean }) {
+  const left = useTransform(progress, [0, 0.75], ["-15vw", "0vw"]);
+  const right = useTransform(progress, [0, 0.75], ["15vw", "0vw"]);
+  const labelLeft = useTransform(progress, [0, 0.75], ["-7vw", "0vw"]);
+  const labelRight = useTransform(progress, [0, 0.75], ["7vw", "0vw"]);
+  return (
+    <div className="hero-scene-title">
+      <p>
+        <motion.span style={{ x: still ? 0 : labelLeft }}>Full stack &amp;&nbsp;</motion.span>
+        <motion.span style={{ x: still ? 0 : labelRight }}>AI Engineer</motion.span>
+      </p>
+      <p className="display">
+        <motion.span style={{ x: still ? 0 : left }}>A full stack&nbsp;</motion.span>
+        <motion.span style={{ x: still ? 0 : right }}>developer</motion.span>
+      </p>
+    </div>
+  );
+}
+
 export default function HeroSection() {
   const data = portfolioData;
   const introReady = useIntroReady();
@@ -107,33 +127,12 @@ export default function HeroSection() {
     offset: ["start start", "end end"],
   });
 
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 120,
-    damping: 40,
-    restDelta: 0.001,
-  });
+  // One critically damped value drives the picture and the text, so they move
+  // together and a mouse wheel's steps are smoothed out.
+  const progress = useSpring(scrollYProgress, { stiffness: 220, damping: 30, restDelta: 0.0005 });
 
-  // 1. Text Animation
-  const leftX = useTransform(smoothProgress, [0, 0.75], ["-15vw", "0vw"]);
-  const rightX = useTransform(smoothProgress, [0, 0.75], ["15vw", "0vw"]);
-
-  // 2. Top Label Animation
-  const labelLeftX = useTransform(smoothProgress, [0, 0.75], ["-7vw", "0vw"]);
-  const labelRightX = useTransform(smoothProgress, [0, 0.75], ["7vw", "0vw"]);
-
-  // 3. Central Media Animation
-  // The media is an absolute layer covering the whole scene. The clip starts collapsed
-  // to a point at the scene's center (nothing visible on first load — no ugly photo
-  // sliver at the fold) and expands outward to the full viewport edge-to-edge, driven
-  // by raw scroll progress so the reveal completes instantly at the sticky release.
-  const mediaClip = useTransform(scrollYProgress, [0, 0.98], ["inset(100% 50% 100% 50%)", "inset(0% 0% 0% 0%)"]);
-
-  // The headline uses mix-blend-mode: difference so its color is the background's
-  // inverse every frame — dark ink on cream while the image is hidden, inverted
-  // contrast over the photograph wherever it covers. The label row uses a simple
-  // tone swap so it keeps its muted-editorial character.
-  const labelTone = useTransform(scrollYProgress, [0.6, 0.82, 0.9], ["#5F5B55", "#5F5B55", "#E8E4DC"]);
-  const labelColorValue = reducedMotion ? "#E8E4DC" : labelTone;
+  // The picture opens evenly from the centre and is full before the scene lets go.
+  const clipPath = useTransform(progress, (p) => `inset(${50 * (1 - Math.min(1, Math.max(0, p / 0.9)))}%)`);
 
   return (
     <>
@@ -165,183 +164,14 @@ export default function HeroSection() {
           background: "transparent",
         }}
       >
-        <section
-          data-hero-scene
-          style={{
-            position: reducedMotion ? "relative" : "sticky",
-            top: 0,
-            height: "100svh",
-            // Opaque cream backdrop: gives the difference-blended headline a
-            // guaranteed backdrop of the page color wherever the photo is not.
-            background: "var(--bg)",
-            overflow: "hidden",
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "center",
-            // Clear the fixed navigation so the converged headline never sits under it.
-            paddingTop: "4.5rem",
-          }}
-        >
-          {/* Center Stage (Labels + Text, layered above the media layer) */}
-          <div
-            style={{
-              position: "relative",
-              width: "100%",
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            {/* 2A: Top Labels ("FULL STACK & ML" and "AI Engineer") */}
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "center",
-                alignItems: "center",
-                width: "100%",
-                marginBottom: "0.5rem",
-                fontFamily: "var(--font-body)",
-                fontSize: "clamp(0.6rem, 1.1vw, 0.75rem)",
-                fontWeight: 600,
-                textTransform: "uppercase",
-                letterSpacing: "0.12em",
-                color: "var(--text-muted)",
-                zIndex: 10,
-                pointerEvents: "none",
-              }}
-            >
-              <motion.span style={{ x: reducedMotion ? 0 : labelLeftX, display: "inline-block", color: labelColorValue }}>
-                FULL STACK &amp;&nbsp;
-              </motion.span>
-              <motion.span style={{ x: reducedMotion ? 0 : labelRightX, display: "inline-block", color: labelColorValue }}>
-                AI Engineer
-              </motion.span>
+        <section data-hero-scene className="hero-scene" style={{ position: reducedMotion ? "relative" : "sticky" }}>
+          <SceneTitle progress={progress} still={reducedMotion} />
+          <motion.div data-hero-media className="hero-scene-media" style={{ clipPath: reducedMotion ? "none" : clipPath }}>
+            <Image src="/my_pics/DSC03737.JPG" fill sizes="100vw" quality={85} priority alt="Students working together around a laptop" />
+            <div aria-hidden="true">
+              <SceneTitle progress={progress} still={reducedMotion} />
             </div>
-
-            {/* 2B: Merging Text ("A FULL STACK" + "DEVELOPER") */}
-            <div
-              style={{
-                position: "relative",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                width: "100%",
-                zIndex: 6,
-                pointerEvents: "none",
-                // White source color + difference blending renders the headline
-                // as the per-pixel inverse of whatever is behind it.
-                mixBlendMode: "difference",
-              }}
-            >
-              <motion.span
-                style={{
-                  x: reducedMotion ? 0 : leftX,
-                  fontFamily: "var(--font-display)",
-                  fontWeight: 900,
-                  fontSize: "clamp(1.35rem, 6.6vw, 5.5rem)",
-                  textTransform: "uppercase",
-                  letterSpacing: "-0.02em",
-                  lineHeight: 0.9,
-                  color: "#FFFFFF",
-                  whiteSpace: "nowrap",
-                  display: "inline-block",
-                  willChange: "transform",
-                }}
-              >
-                A FULL STACK&nbsp;
-              </motion.span>
-
-              <motion.span
-                style={{
-                  x: reducedMotion ? 0 : rightX,
-                  fontFamily: "var(--font-display)",
-                  fontWeight: 900,
-                  fontSize: "clamp(1.35rem, 6.6vw, 5.5rem)",
-                  textTransform: "uppercase",
-                  letterSpacing: "-0.02em",
-                  lineHeight: 0.9,
-                  color: "#FFFFFF",
-                  whiteSpace: "nowrap",
-                  display: "inline-block",
-                  willChange: "transform",
-                }}
-              >
-                DEVELOPER
-              </motion.span>
-            </div>
-
-          </div>
-
-          {/* 2C: Media Layer — absolute full-scene cover, revealed by clip; text sits on top */}
-          <div
-            style={{
-              position: "absolute",
-              top: 0,
-              right: 0,
-              bottom: 0,
-              left: 0,
-              display: "flex",
-              justifyContent: "center",
-              zIndex: 1,
-              pointerEvents: "none",
-            }}
-          >
-            <motion.div
-              data-hero-media
-              style={{
-                width: "100%",
-                height: "100%",
-                clipPath: reducedMotion ? "none" : mediaClip,
-                overflow: "hidden",
-                border: "none",
-                boxShadow: "none",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                flexShrink: 0,
-                willChange: reducedMotion ? "auto" : "clip-path",
-              }}
-            >
-              <div
-                style={{
-                  position: "relative",
-                  width: "100%",
-                  height: "100%",
-                  overflow: "hidden",
-                  border: "none",
-                }}
-              >
-                <Image
-                  src="/my_pics/DSC03737.JPG"
-                  fill sizes="100vw" quality={85} priority
-                  alt="Portfolio Visual Showcase"
-                  style={{
-                    width: "100%",
-                    height: "100%",
-                    objectFit: "cover",
-                    display: "block",
-                    border: "none",
-                  }}
-                />
-                {/* Scrim so the inverted (cream) headline stays readable over the photo */}
-                <div
-                  aria-hidden="true"
-                  style={{
-                    position: "absolute",
-                    top: 0,
-                    right: 0,
-                    bottom: 0,
-                    left: 0,
-                    pointerEvents: "none",
-                    background:
-                      "linear-gradient(180deg, rgba(26,26,26,0.62) 0%, rgba(26,26,26,0.26) 20%, rgba(26,26,26,0.30) 55%, rgba(26,26,26,0.58) 100%)",
-                  }}
-                />
-              </div>
-            </motion.div>
-          </div>
+          </motion.div>
         </section>
       </div>
     </>

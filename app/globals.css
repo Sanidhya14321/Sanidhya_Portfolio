@@ -493,6 +493,26 @@ html.has-custom-cursor *::after {
 .hero-foot p { max-width: 46ch; font-size: clamp(1rem, 1.3vw, 1.2rem); text-wrap: pretty; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 
+/* The picture scene under the hero. The title is drawn twice in the same place: on the page and in the picture. */
+.hero-scene { top: 0; height: 100svh; overflow: hidden; background: var(--bg); }
+.hero-scene-title {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: var(--nav-height);
+  white-space: nowrap;
+}
+.hero-scene-title span { display: inline-block; will-change: transform; }
+.hero-scene-title p { margin-bottom: 0.5rem; font-size: clamp(0.7rem, 1.1vw, 0.85rem); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+.hero-scene-title .display { margin: 0; font-size: clamp(1.35rem, 6.6vw, 5.5rem); font-weight: 900; letter-spacing: -0.02em; }
+.hero-scene-media { position: absolute; inset: 0; z-index: 2; color: var(--bg); will-change: clip-path; }
+.hero-scene-media img { object-fit: cover; }
+.hero-scene-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(26, 26, 26, 0.6), rgba(26, 26, 26, 0.45) 40%, rgba(26, 26, 26, 0.6)); }
+
 /* ── Footer links ────────────────────────────────────────────────────── */
 .footer-link {
   display: inline-block;

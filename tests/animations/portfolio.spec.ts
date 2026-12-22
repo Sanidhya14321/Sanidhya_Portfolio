@@ -47,6 +47,7 @@ test("route veil waits for a delayed destination, then releases navigation", asy
 
 test("event previews finish after rapid selection and support keyboard input", async ({ page }) => {
   await page.goto("/");
+  await expect(page.locator(".loader-overlay")).toHaveCount(0);
   const rows = page.locator('#events li[role="button"]');
   await rows.nth(1).hover();
   await rows.nth(3).hover();
@@ -62,6 +63,7 @@ test("event previews finish after rapid selection and support keyboard input", a
 
 test("continuous decoration pauses when outside the viewport", async ({ page }) => {
   await page.goto("/");
+  await expect(page.locator(".loader-overlay")).toHaveCount(0);
   const marquee = page.locator(".marquee-inner").first();
   await expect(marquee).toHaveCSS("animation-play-state", "paused");
   await marquee.scrollIntoViewIfNeeded();

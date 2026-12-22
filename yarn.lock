@@ -296,6 +296,11 @@
     "@jridgewell/resolve-uri" "^3.1.0"
     "@jridgewell/sourcemap-codec" "^1.4.14"
 
+"@lucasmarkes/hairline@^0.5.1":
+  version "0.5.1"
+  resolved "https://registry.npmjs.org/@lucasmarkes/hairline/-/hairline-0.5.1.tgz"
+  integrity sha512-zjY3bdMC3As/+enKitZ1X+D1HjpesQiAKzG1sbCFsOrb5xIuJEoepkJTBIO4jmFh6JXOQlGGylhV71nr9ipNpQ==
+
 "@next/env@16.4.2":
   version "16.4.2"
   resolved "https://registry.npmjs.org/@next/env/-/env-16.4.2.tgz"

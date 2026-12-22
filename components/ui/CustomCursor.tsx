@@ -43,7 +43,10 @@ export default function CustomCursor() {
       const viewCard = target?.closest(".work-tile, [data-cursor='view']");
       const interactive = target?.closest("a, button, [role='button'], input, textarea, select");
 
-      if (viewCard) {
+      if (target?.closest("[data-figure]")) {
+        // Keep the dot small so it does not cover the line drawing.
+        s.hoverType = "none";
+      } else if (viewCard) {
         s.hoverType = "view";
       } else if (interactive) {
         s.hoverType = "interactive";
@@ -118,6 +121,8 @@ export default function CustomCursor() {
       document.documentElement.classList.remove("has-custom-cursor");
     };
   }, [finePointer, reducedMotion]);
+
+  if (!finePointer || reducedMotion) return null;
 
   return (
     <div

@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 
+import Figure from "@/components/figures/Figure";
+import CapsuleLink from "@/components/ui/CapsuleLink";
 import { useIntroReady } from "@/lib/intro-ready";
 import { usePageTransition } from "@/components/ui/StaggeredColorTransition";
 import { useMediaQuery } from "@/lib/use-media-query";
@@ -67,7 +69,8 @@ function HeroChar({
 function HeroName({ name, visible }: { name: string; visible: boolean }) {
   const chars = name.split("");
   return (
-    <div
+    <span
+      role="text"
       aria-label={name}
       style={{
         fontFamily: "var(--font-display)",
@@ -75,7 +78,7 @@ function HeroName({ name, visible }: { name: string; visible: boolean }) {
         textTransform: "uppercase",
         letterSpacing: "-0.015em",
         lineHeight: 0.85,
-        fontSize: "clamp(2.8rem, 11.5vw, 13.5rem)",
+        fontSize: "min(15.5vw, 17rem)",
         display: "block",
         overflow: "hidden",
         whiteSpace: "nowrap",
@@ -86,7 +89,7 @@ function HeroName({ name, visible }: { name: string; visible: boolean }) {
       {chars.map((char, i) => (
         <HeroChar key={i} char={char} index={i} visible={visible} />
       ))}
-    </div>
+    </span>
   );
 }
 
@@ -119,11 +122,6 @@ export default function HeroSection() {
   const labelRightX = useTransform(smoothProgress, [0, 0.75], ["7vw", "0vw"]);
 
   // 3. Central Media Animation
-  // The media is an absolute layer covering the whole scene. The clip starts below
-  // the headline block and expands to the full viewport edge-to-edge at the end,
-  // where the headline sits on top of the photograph. It is driven by raw scroll
-  // progress (not the text spring) so the reveal completes the instant the user
-  // reaches the sticky release point, with no slow spring residual border.
   // The media is an absolute layer covering the whole scene. The clip starts collapsed
   // to a point at the scene's center (nothing visible on first load — no ugly photo
   // sliver at the fold) and expands outward to the full viewport edge-to-edge, driven
@@ -134,26 +132,25 @@ export default function HeroSection() {
   // inverse every frame — dark ink on cream while the image is hidden, inverted
   // contrast over the photograph wherever it covers. The label row uses a simple
   // tone swap so it keeps its muted-editorial character.
-  const labelTone = useTransform(scrollYProgress, [0.6, 0.82, 0.9], ["#6B6B6B", "#6B6B6B", "#E8E4DC"]);
+  const labelTone = useTransform(scrollYProgress, [0.6, 0.82, 0.9], ["#5F5B55", "#5F5B55", "#E8E4DC"]);
   const labelColorValue = reducedMotion ? "#E8E4DC" : labelTone;
 
   return (
     <>
       {/* ── SECTION 1: Top Name Section ── */}
-      <section
-        id="home"
-        style={{
-          width: "100%",
-          paddingTop: "35vh",
-          paddingBottom: "clamp(2rem, 4vh, 3.5rem)",
-          paddingLeft: "0.5rem",
-          paddingRight: "0.5rem",
-          background: "transparent",
-          overflow: "hidden",
-        }}
-      >
-        <div style={{ width: "100%", overflow: "hidden" }}>
+      <section id="home" className="hero">
+        <div className="hero-figure">
+          <Figure name="desk" play />
+        </div>
+        <h1 style={{ width: "100%" }}>
           <HeroName name={data.name} visible={visible} />
+        </h1>
+        <div className="hero-foot">
+          <p>I build coding agents, tools that let you question your data, and the tests that show whether they work.</p>
+          <div className="hero-actions">
+            <CapsuleLink href="/works" dir="up" solid small>See my work</CapsuleLink>
+            <CapsuleLink href={`mailto:${data.email}`} small>Email me</CapsuleLink>
+          </div>
         </div>
       </section>
 
@@ -243,7 +240,7 @@ export default function HeroSection() {
                   x: reducedMotion ? 0 : leftX,
                   fontFamily: "var(--font-display)",
                   fontWeight: 900,
-                  fontSize: "clamp(1.8rem, 4.4vw, 5.5rem)",
+                  fontSize: "clamp(1.35rem, 6.6vw, 5.5rem)",
                   textTransform: "uppercase",
                   letterSpacing: "-0.02em",
                   lineHeight: 0.9,
@@ -261,7 +258,7 @@ export default function HeroSection() {
                   x: reducedMotion ? 0 : rightX,
                   fontFamily: "var(--font-display)",
                   fontWeight: 900,
-                  fontSize: "clamp(1.8rem, 4.4vw, 5.5rem)",
+                  fontSize: "clamp(1.35rem, 6.6vw, 5.5rem)",
                   textTransform: "uppercase",
                   letterSpacing: "-0.02em",
                   lineHeight: 0.9,

@@ -1,210 +1,386 @@
+export type FigureName =
+  // From the Hairline package
+  | "cabinet" | "keyboard" | "plug" | "relay" | "settle" | "slow" | "terminal"
+  // Drawn for this site, in components/figures
+  | "answer" | "clapper" | "compass" | "debate" | "desk" | "green" | "microphone" | "mutants"
+  | "paper" | "plugins" | "quiz" | "sources" | "stamp" | "ticket" | "timeline";
+
 export type PortfolioProject = {
-  id?: string;
+  id: string;
   title: string;
   description: string;
-  field?: string;
-  image: string;
-  imageWidth?: number;
-  imageHeight?: number;
-  images?: string[];
+  field: string;
+  /** Line drawing on the card and the project page. */
+  figure: FigureName;
   tech: string[];
   status?: string;
   github: string;
   demo: string;
-  highlights?: string[];
-  detailedDescription?: string;
-  features?: string[];
+  howItWorks: string;
+  highlights: { title: string; text: string }[];
+  /** Screenshots, the most telling one first. */
+  shots: { src: string; width: number; height: number; caption: string }[];
 };
 
 export const featuredProjects: PortfolioProject[] = [
   {
-    id: "debate-app",
-    title: "Debate App",
-    field: "Agentic AI",
+    id: "linkiq",
+    title: "LinkIQ",
+    field: "AI & Data",
+    figure: "sources",
     description:
-      "Real-time debate platform with advanced moderation and scoring system. Features include live audience participation, AI-powered argument analysis, and comprehensive analytics dashboard.",
-    tech: ["Next.js", "Socket.IO", "MongoDB", "Redis", "TensorFlow"],
+      "Connect databases, files, REST and GraphQL APIs and MCP servers, then ask any of them, or all of them together, in plain English.",
+    tech: ["Python", "FastAPI", "PostgreSQL", "MCP", "GraphQL", "Superlinked SIE"],
+    github: "https://github.com/Sanidhya14321/LinkIQ",
+    demo: "",
+    howItWorks:
+      "LinkIQ picks the right source, fills its inputs only from the question, and combines results across sources. It runs on small models through Superlinked SIE, in the cloud or on your own machine.",
+    highlights: [
+      { title: "Shows its working", text: "Every answer comes with the SQL or the tool call that produced it." },
+      { title: "Read-only by default", text: "Databases are never written to. A tool that changes data needs an owner to enable it and a person to confirm every call." },
+      { title: "Finds the links", text: "It spots connections between sources from the values themselves and can merge them into datasets for machine learning." },
+      { title: "Learns from corrections", text: "When an answer is wrong, a person can say why and get a tested, versioned fix." },
+    ],
+    shots: [
+      { src: "/projects/linkiq-3.jpg", width: 1600, height: 1000, caption: "One question answered from two sources: city prices and the exchange rate" },
+      { src: "/projects/linkiq-2.jpg", width: 1600, height: 1000, caption: "An unclear question gets options to choose from, not a guess" },
+      { src: "/projects/linkiq-1.jpg", width: 1600, height: 1000, caption: "The workspace, with every connected source in one list" },
+    ],
+  },
+  {
+    id: "harvest",
+    title: "Harvest",
+    field: "Agentic AI",
+    figure: "terminal",
+    description:
+      "An AI coding agent for the terminal, with language servers, debugging, session management and coordinated subagents in one workspace.",
+    tech: ["TypeScript", "Rust", "Bun", "N-API", "LSP", "Git"],
+    status: "Open source",
+    github: "https://github.com/Sanidhya14321/harvest",
+    demo: "",
+    howItWorks:
+      "Harvest works with several model providers and runs on macOS, Linux and Windows. A Rust core handles search, syntax analysis, terminal processes and patching. It is MIT licensed and built with two other contributors.",
+    highlights: [
+      { title: "Tests must really run", text: "Checks have to run against the modified files, and Git has to show that the work moved forward." },
+      { title: "Remembers what matters", text: "When a long session is compacted, active diffs, test records and code symbols are kept, using a local BM25 index with no external embeddings." },
+      { title: "Works in parallel", text: "Subagents work in isolated worktrees and return typed results." },
+    ],
+    shots: [],
+  },
+  {
+    id: "goharness",
+    title: "GoHarness",
+    field: "Agentic AI",
+    figure: "stamp",
+    description:
+      "A local-first coding agent in one Go binary: terminal UI, headless CLI, local HTTP API and an editor adapter.",
+    tech: ["Go", "MCP", "LSP", "ACP", "Landlock"],
+    status: "Released",
+    github: "https://github.com/Sanidhya14321/goh",
+    demo: "https://goh-website-three.vercel.app/",
+    howItWorks:
+      "GoHarness works with a ChatGPT sign-in, OpenAI, Anthropic and any OpenAI-compatible endpoint. Sessions live in a crash-safe journal, so they can be resumed, forked and rewound. A desktop beta bundles the same engine.",
+    highlights: [
+      { title: "A verdict on every run", text: "Each run ends as verified, unverified, no changes or failed verification." },
+      { title: "Limits the model cannot lift", text: "Approvals, folder access levels and a shell sandbox are enforced outside the model." },
+      { title: "Measured honestly", text: "goh-bench grades runs against hidden tests in a clean copy and counts every false claim of success." },
+    ],
+    shots: [
+      { src: "/projects/goh-1.jpg", width: 1240, height: 868, caption: "A session in the terminal, with the edit and its verification" },
+      { src: "/projects/goh-2.jpg", width: 1240, height: 868, caption: "The agent waits for approval before it touches a file" },
+      { src: "/projects/goh-3.jpg", width: 1240, height: 868, caption: "The command palette" },
+      { src: "/projects/goh-4.jpg", width: 1600, height: 1000, caption: "The project website" },
+    ],
+  },
+  {
+    id: "evalcore",
+    title: "EvalCore",
+    field: "AI & Data",
+    figure: "plugins",
+    description:
+      "An evaluation service that decides whether an AI application is good enough to ship. One core, with a plugin for each kind of app.",
+    tech: ["Python", "FastAPI", "TypeScript", "Docker", "GitHub Actions"],
     status: "Deployed",
-    image: "/Debate-App/main.png",
-    imageWidth: 1915,
-    imageHeight: 950,
-    images: ["/Debate-App/main.png"],
-    github: "https://github.com/Sanidhya14321/Debate-App-1",
-    demo: "https://debate-app-1.vercel.app/",
+    github: "https://github.com/Sanidhya14321/pluggable-evaluation-service",
+    demo: "https://evalcore-web.vercel.app/",
+    howItWorks:
+      "A plugin brings a connector that calls the target and the checks that judge what came back. Adding one needs no edits to the core. Plugins cover RAG bots, tabular classifiers and scoped chatbots.",
     highlights: [
-      "Real-time communication with Socket.IO",
-      "AI-powered argument quality analysis",
-      "Scalable architecture supporting 1000+ concurrent users",
+      { title: "Four honest verdicts", text: "Pass, fail, not applicable and error. An error counts as a failure, and a missing value never counts as zero." },
+      { title: "Frozen test sets", text: "Sets are frozen, hashed and reviewed before a run can certify against them." },
+      { title: "Traceable failures", text: "Each failing check links to the failing case, its input and the raw response." },
+    ],
+    shots: [
+      { src: "/projects/evalcore-1.jpg", width: 1600, height: 1000, caption: "The home page asks the one question the service answers" },
+      { src: "/projects/evalcore-2.jpg", width: 1600, height: 1000, caption: "Six ways in, from reading a verdict to adding a new kind of application" },
     ],
   },
   {
-    id: "career-compass",
-    title: "CareerCompass",
-    field: "Full Stack & ML",
+    id: "synapseiq",
+    title: "SynapseIQ",
+    field: "AI & Data",
+    figure: "answer",
     description:
-      "AI-driven career guidance platform utilizing machine learning to provide personalized career path recommendations based on skills, interests, and market trends.",
-    tech: ["React", "FastAPI", "PyTorch", "PostgreSQL", "Docker"],
-    status: "Live",
-    image: "/CareerCompass/1.png",
-    imageWidth: 1904,
-    imageHeight: 960,
-    images: ["/project9.png"],
-    github: "https://github.com/Sanidhya14321/CareerCompass",
-    demo: "https://careercompass-xi.vercel.app/",
+      "Ask a PostgreSQL database a question in plain English and get the number, a chart, the exact SQL and the access rules behind it.",
+    tech: ["Python", "PostgreSQL", "MCP", "JavaScript", "Docker"],
+    github: "https://github.com/Sanidhya14321/synapseiq",
+    demo: "",
+    howItWorks:
+      "Every connected database gets its own MCP server, so the same governed data works inside Claude, Cursor or any MCP client. Built on the 2nd Brain Labs Synapse CLI.",
     highlights: [
-      "ML-powered career path prediction",
-      "Integration with real-time job market data",
-      "Interactive skill assessment modules",
+      { title: "Trace any number", text: "Hover a figure to see the table, the call and the access that produced it." },
+      { title: "Private stays private", text: "Personal columns are withheld automatically, and each person sees only the rows they are allowed to." },
+      { title: "Asks when unsure", text: "Unclear questions return one-click options that are checked to be answerable." },
+    ],
+    shots: [
+      { src: "/projects/synapseiq-1.jpg", width: 1440, height: 985, caption: "A question answered with a chart, a table and the statement behind it" },
+      { src: "/projects/synapseiq-2.jpg", width: 1180, height: 900, caption: "The access rule that shaped the answer is shown with it" },
     ],
   },
   {
-    id: "QuestionFlow",
-    title: "QuestionFlow",
-    field: "Agentic AI",
+    id: "undertone",
+    title: "Undertone",
+    field: "Creative Tools",
+    figure: "microphone",
     description:
-      "An AI-powered Q&A platform that provides real-time answers to user queries using a combination of LLMs and knowledge graph technologies.",
-    tech: ["Next.js", "LangChain", "LangGraph", "Groq API", "Prisma ORM", "PostgreSQL"],
-    status: "In Development",
-    image: "/QuestionFLow/main.png",
-    imageWidth: 1904,
-    imageHeight: 951,
-    images: ["/QuestionFLow/main.png", "/QuestionFLow/1.png", "/QuestionFLow/2.png", "/QuestionFLow/3.png"],
-    github: "https://github.com/Sanidhya14321/Assessment-3.0",
-    demo: "https://assessment-3-0.vercel.app/",
+      "A voice studio and browser companion for Fish Audio: direct speech, cast dialogue, clone a permitted voice and export subtitles.",
+    tech: ["Next.js", "TypeScript", "Fish Audio API", "IndexedDB", "Chrome Extension"],
+    status: "Public beta",
+    github: "https://github.com/Sanidhya14321/undertone",
+    demo: "https://undertone.vercel.app/",
+    howItWorks:
+      "Undertone is an independent project and runs on your own Fish Audio key. Translation happens on the device with the browser's built-in APIs, so it needs no extra key and no cloud fallback.",
     highlights: [
-      "Real-time assessment of user queries with LLMs",
-      "Integration with knowledge graph technologies",
-      "AI based assessment of query quality and relevance",
+      { title: "Cast a conversation", text: "Generates multi-speaker dialogue and exports MP3, WAV and Opus." },
+      { title: "Turn speech into subtitles", text: "Recordings become TXT, SRT or VTT, with optional speaker turns." },
+      { title: "Comes along in the browser", text: "The extension translates or reads any selected text from a side panel." },
     ],
-  },
-  {
-    id: "DataPipeline",
-    title: "Real-Time Web Data Ingestion Pipeline",
-    field: "Agentic AI",
-    description:
-      "A high-performance financial data pipeline that ingests content from multiple sources, enriches and classifies it with LLM workflows, indexes it for semantic retrieval, and serves real-time search with graceful fallback when vector infrastructure is unavailable.",
-    tech: [
-      "Python",
-      "FastAPI",
-      "Apache Kafka",
-      "PostgreSQL",
-      "Qdrant",
-      "Redis",
-      "Groq API",
-      "Docker",
-      "Kubernetes",
-      "React",
-      "Vite"
-    ],
-    status: "In Development",
-    image: "/data-pipeline/1.png",
-    imageWidth: 1901,
-    imageHeight: 963,
-    images: [
-      "/data-pipeline/1.png",
-      "/data-pipeline/2.png",
-      "/data-pipeline/3.png",
-      "/data-pipeline/4.png"
-    ],
-    github: "https://github.com/Sanidhya14321/data-pipeline",
-    demo: "https://data-pipeline-one.vercel.app/",
-    highlights: [
-      "Real-time ingestion from RSS, SEC EDGAR, News APIs, and other web sources into a Kafka-based streaming pipeline",
-      "LLM-powered normalization pipeline for quality gating, classification, entity extraction, and summarization",
-      "Semantic search via Qdrant with resilient Groq + web-scraping fallback when vector search is unavailable",
-      "Ingested data from 3+ external sources and increased processing throughput by 40% with automated Groq API summarization"
+    shots: [
+      { src: "/projects/undertone-1.jpg", width: 1265, height: 712, caption: "The voice studio, with delivery directions written in the script" },
+      { src: "/projects/undertone-2.jpg", width: 1600, height: 1000, caption: "The landing page" },
     ],
   },
 ];
 
 export const allProjects: PortfolioProject[] = [
   {
-    id: "harvest",
-    title: "Harvest",
-    field: "Agentic AI",
-    description: "An autonomous coding agent harness with deterministic verification, context compaction, and native fuzzy patch application.",
-    image: "/projects/harvest.svg",
-    tech: [
-      "TypeScript",
-      "Rust",
-      "Bun",
-      "N-API",
-      "Git"
-    ],
-    github: "",
+    id: "cueframe",
+    title: "Cueframe",
+    field: "Creative Tools",
+    figure: "timeline",
+    description:
+      "A video studio built on Remotion. Browse animation clips, edit them on a multi-track timeline and export finished video.",
+    tech: ["TypeScript", "Next.js", "Remotion", "Bun", "MCP", "Whisper"],
+    github: "https://github.com/Sanidhya14321/cueframe",
     demo: "",
-    detailedDescription: "Harvest grounds coding-agent execution in verified file mutations and Git progression. A BM25 symbol index retains relevant code context during compaction, while entropy-gated routing asks for clarification when intent is ambiguous.",
+    howItWorks:
+      "Projects are stored as files on your machine. The editor builds its property panels from each clip's schema, and MCP tools let an agent create, edit and render projects. Built by a team of two.",
     highlights: [
-      "Pre-read mutation shields enforce test execution against modified files and validate physical Git HEAD progression.",
-      "Context compaction preserves active diffs, verification records, and AST symbols using an in-memory BM25 index without external embeddings.",
-      "Shannon entropy-gated intent routing and a native Rust N-API engine support interactive clarification and streaming fuzzy patch application."
-    ]
+      { title: "Export anywhere", text: "Renders MP4 or WebM in the browser, or locally at full quality." },
+      { title: "Speech built in", text: "Transcribes locally with Whisper and adds optional voiceover." },
+      { title: "Edit by asking", text: "A project chat edits the open video through any OpenAI-compatible provider." },
+    ],
+    shots: [
+      { src: "/projects/cueframe-1.jpg", width: 1600, height: 754, caption: "The editor, with the preview above a multi-track timeline" },
+      { src: "/projects/cueframe-3.jpg", width: 1280, height: 905, caption: "Animation controls built from the clip's own schema" },
+      { src: "/projects/cueframe-2.jpg", width: 1280, height: 905, caption: "Exporting a project from the editor" },
+    ],
+  },
+  {
+    id: "video-forge",
+    title: "Video Forge",
+    field: "Creative Tools",
+    figure: "clapper",
+    description:
+      "A plugin that teaches Claude Code and Codex to write short films in code, then renders them locally with Remotion and FFmpeg.",
+    tech: ["TypeScript", "Python", "Remotion", "FFmpeg", "Claude Code", "Codex"],
+    status: "Open source",
+    github: "https://github.com/Sanidhya14321/video-forge",
+    demo: "",
+    howItWorks:
+      "The agent writes React with HTML, SVG, Canvas and WebGL layers, and everything stays editable. Each reference explains one motion mechanism, its timing and how it can fail.",
+    highlights: [
+      { title: "Nine shared skills", text: "They cover directing, setup, planning and review." },
+      { title: "Examples to take apart", text: "Six motion studies and a complete example film ship as editable projects." },
+      { title: "Fits your agent", text: "Installs in Claude Code, Codex and other hosts that support agent skills." },
+    ],
+    shots: [],
+  },
+  {
+    id: "battle-golf",
+    title: "Battle Golf",
+    field: "Web Development",
+    figure: "green",
+    description:
+      "A desktop browser golf brawler. Up to eight players swing at the same time across three holes.",
+    tech: ["TypeScript", "React", "Three.js", "Rapier", "Colyseus", "Blender"],
+    github: "https://github.com/Sanidhya14321/battle-golf",
+    demo: "",
+    howItWorks:
+      "Physics runs at 60 Hz on the server and snapshots go out at 20 Hz. The client predicts the local golfer and replays inputs once the server confirms them.",
+    highlights: [
+      { title: "Always a full game", text: "Public and private parties, with bots filling empty places." },
+      { title: "Hard to cheat", text: "The server measures the charge time, so a client cannot fake a stronger shot." },
+      { title: "Six items", text: "Homing rockets, landmines, freeze bombs, shields, spring boots and coffee boosts." },
+    ],
+    shots: [],
   },
   {
     id: "oasis",
     title: "Oasis",
     field: "Systems",
-    description: "An open-source mutation testing framework that evaluates the semantic quality of Terraform and OpenTofu test assertions.",
-    image: "/projects/oasis.svg",
-    tech: [
-      "Python",
-      "Terraform",
-      "OpenTofu",
-      "Docker",
-      "GitHub Actions"
-    ],
+    figure: "mutants",
+    description:
+      "An open-source mutation testing framework that evaluates the semantic quality of Terraform and OpenTofu test assertions.",
+    tech: ["Python", "Terraform", "OpenTofu", "Docker", "GitHub Actions"],
     github: "https://github.com/DegenerateUSER/Oasis",
     demo: "",
-    detailedDescription: "Oasis injects synthetic faults into infrastructure configurations to test whether assertions detect meaningful changes. Its AST parsing engine and specialized mutation operators simulate infrastructure drift and state anomalies, with Git restoration after each run.",
+    howItWorks:
+      "Oasis makes one small, logical change at a time to a Terraform configuration, then runs the test suite against it. If the tests still pass, they missed a real fault. Git restores the original after each run.",
     highlights: [
-      "AST parsing with 12 specialized mutation operators for Terraform and OpenTofu configurations.",
-      "Semantic faults reveal weaknesses in infrastructure test assertions.",
-      "Zero-drift Git state restoration and self-updating native CLI wrappers."
-    ]
+      { title: "Twelve kinds of fault", text: "An AST parser and 12 mutation operators cover Terraform and OpenTofu configurations." },
+      { title: "Tried on real code", text: "Across 23 public repositories, tests caught 24.9% of the 177 faults that could be scored." },
+      { title: "Leaves no trace", text: "Every run restores the working tree, and the command line tool updates itself." },
+    ],
+    shots: [],
+  },
+  {
+    id: "QuestionFlow",
+    title: "QuestionFlow",
+    field: "Web Development",
+    figure: "quiz",
+    description:
+      "A computer science assessment platform. Take curated quizzes, publish your own, generate questions with AI and review your progress.",
+    tech: ["Next.js", "TypeScript", "PostgreSQL", "Prisma ORM", "Groq API"],
+    status: "Live",
+    github: "https://github.com/Sanidhya14321/questionflow",
+    demo: "https://questionflow.vercel.app/",
+    howItWorks:
+      "Full questions load only when you open an assessment, so the library stays quick to browse. Results are saved to your account, with every answer open to review and a retake one click away.",
+    highlights: [
+      { title: "Scores you can trust", text: "They are recalculated on the server, and submission IDs prevent duplicate results on a retry." },
+      { title: "Questions on demand", text: "Generates assessments by topic, difficulty and question count through Groq." },
+      { title: "Comfortable for everyone", text: "Light, dark and high-contrast themes, with reduced-motion support." },
+    ],
+    shots: [
+      { src: "/projects/questionflow-1.jpg", width: 1600, height: 1000, caption: "The landing page, with a question you can play straight away" },
+    ],
+  },
+  {
+    id: "DataPipeline",
+    title: "Real-Time Web Data Ingestion Pipeline",
+    field: "Agentic AI",
+    figure: "slow",
+    description:
+      "A financial data pipeline that collects content from many sources, enriches it with language models and makes it searchable by meaning.",
+    tech: ["Python", "FastAPI", "Apache Kafka", "PostgreSQL", "Qdrant", "Redis", "Groq API", "Docker", "Kubernetes", "React", "Vite"],
+    status: "In Development",
+    github: "https://github.com/Sanidhya14321/data-pipeline",
+    demo: "https://data-pipeline-one.vercel.app/",
+    howItWorks:
+      "Connectors fetch from each source every five minutes, drop duplicates and send the rest to Kafka. A worker checks quality, classifies, extracts entities and summarises, then stores the result in PostgreSQL and indexes it in Qdrant.",
+    highlights: [
+      { title: "Many sources, one stream", text: "RSS feeds, SEC EDGAR and news APIs all arrive through the same Kafka topics." },
+      { title: "Enriched on the way in", text: "Automated Groq summarisation raised processing throughput by 40%." },
+      { title: "Keeps answering", text: "If vector search is unavailable, it falls back to Groq and live web scraping." },
+    ],
+    shots: [
+      { src: "/data-pipeline/5.png", width: 1901, height: 963, caption: "Semantic search results, each with its source" },
+      { src: "/data-pipeline/4.png", width: 1901, height: 963, caption: "The production dashboard, with system health and connectors" },
+      { src: "/data-pipeline/1.png", width: 1901, height: 963, caption: "The home page" },
+      { src: "/data-pipeline/3.png", width: 1901, height: 963, caption: "What the platform offers" },
+    ],
+  },
+  {
+    id: "debate-app",
+    title: "Debate App",
+    field: "Agentic AI",
+    figure: "debate",
+    description:
+      "A live debate arena where an AI judge scores each argument as it is made, with tournaments and a leaderboard.",
+    tech: ["Next.js", "TypeScript", "Socket.IO", "Express", "PostgreSQL", "LangChain", "Groq API"],
+    status: "Deployed",
+    github: "https://github.com/Sanidhya14321/Debate-App-1",
+    demo: "https://debate-app-1.vercel.app/",
+    howItWorks:
+      "Two people argue in real time over WebSockets. A judge built on Groq and LangChain scores clarity, sentiment and vocabulary, and a local fallback takes over if the model cannot be reached.",
+    highlights: [
+      { title: "Scored as you speak", text: "Every argument gets a score and feedback the moment it is submitted." },
+      { title: "Made for competition", text: "Tournaments with brackets, a global leaderboard, badges and debate history." },
+      { title: "Built to grow", text: "Designed to support more than 1,000 people at once." },
+    ],
+    shots: [
+      { src: "/Debate-App/main.png", width: 1915, height: 950, caption: "The home page, with a live view of the arena" },
+    ],
+  },
+  {
+    id: "career-compass",
+    title: "CareerCompass",
+    field: "AI & Data",
+    figure: "compass",
+    description:
+      "A career guidance site: take an AI assessment, explore career paths and get counselling in one place.",
+    tech: ["React", "Express", "MongoDB", "Firebase", "OpenAI API", "Framer Motion"],
+    github: "https://github.com/Sanidhya14321/CareerCompass",
+    demo: "",
+    howItWorks:
+      "You answer an assessment about your skills and interests, and the site suggests paths to explore. Each one leads to learning resources and to a counsellor if you want to talk it through.",
+    highlights: [
+      { title: "Starts with you", text: "An AI assessment turns skills and interests into suggested directions." },
+      { title: "Hundreds of paths", text: "Browse careers by industry, with learning resources for each." },
+      { title: "People, too", text: "Counselling sits next to the automated advice." },
+    ],
+    shots: [
+      { src: "/CareerCompass/1.png", width: 1904, height: 960, caption: "The home page, with the ways to start exploring" },
+    ],
   },
   {
     id: "cs-assessment",
-    title: "CS-ASSESSMENT",
+    title: "CS-Assessment",
     field: "Web Development",
-    description: "An online assessment platform for computer science students",
-    image: "/project7.png",
-    imageWidth: 1889,
-    imageHeight: 947,
-    images: ["/project7.png"],
+    figure: "paper",
+    description:
+      "An online assessment platform for computer science students, and the project that later became QuestionFlow.",
     tech: ["Next", "Nextauth", "MongoDB", "Tailwind CSS", "Typescript", "Bcrypt.js", "Framer Motion"],
-    detailedDescription: "CS-ASSESSMENT is an online assessment platform designed for computer science students...",
-    features: ["User authentication", "Quiz creation and management", "Progress tracking", "Feedback system", "Leaderboard"],
     github: "https://github.com/Sanidhya14321/assessment-2",
     demo: "",
-    status: "",
+    howItWorks:
+      "Students sign in, pick a category and take a quiz. Results are saved to their profile, and an admin area shows how each assessment is doing.",
     highlights: [
-      "Engineered a scalable assessment platform with secure user authentication via NextAuth and Bcrypt.js",
-      "Developed comprehensive quiz management alongside a competitive, real-time leaderboard",
-      "Designed a highly interactive and responsive UI utilizing Tailwind CSS and Framer Motion",
+      { title: "Secure accounts", text: "Sign-in through NextAuth, with passwords hashed by bcrypt." },
+      { title: "Quizzes and rankings", text: "Create and manage quizzes, then compare results on a leaderboard." },
+      { title: "Smooth to use", text: "A responsive interface built with Tailwind CSS and Framer Motion." },
+    ],
+    shots: [
+      { src: "/project7.png", width: 1889, height: 947, caption: "The home page and its categories" },
     ],
   },
   {
     id: "spark",
     title: "SPARK",
     field: "Web Development",
-    description: "Event management and community engagement platform designed for technical communities. Handles registrations, speaker management, and post-event analytics.",
-    image: "/project8.png",
-    imageWidth: 1889,
-    imageHeight: 949,
-    images: ["/project8.png"],
-    tech: ["Next.js", "Node.js", "MongoDB", "AWS S3", "Vercel", "JWT", "Tailwind", "Redux.js", "RTK-Query"],
-    detailedDescription: "",
-    features: [],
+    figure: "ticket",
+    description:
+      "A community platform for students and professionals, with events, projects, internships and problem statements to work on together.",
+    tech: ["React", "Redux Toolkit", "Express", "MongoDB", "Firebase", "Cloudinary", "Tailwind CSS"],
+    status: "Under Maintenance",
     github: "https://github.com/Sanidhya14321/SPARK",
     demo: "",
-    status: "Under Maintenance",
+    howItWorks:
+      "Communities publish events, projects and openings, and members sign up from one account. Organisers manage everything from an admin area.",
     highlights: [
-      "Managed 15,000+ event registrations",
-      "Automated email campaigns and notifications",
-      "Real-time analytics dashboard",
+      { title: "Registrations at scale", text: "Handled more than 15,000 event registrations." },
+      { title: "Keeps people informed", text: "Automated email campaigns and notifications." },
+      { title: "Shows what worked", text: "An analytics dashboard for organisers." },
+    ],
+    shots: [
+      { src: "/project8.png", width: 1889, height: 949, caption: "The home page" },
     ],
   },
 ];
+
+/** Every project, featured first. */
+export const projects = [...featuredProjects, ...allProjects];
 
 /* ═══════════════════════════════════════════════════════════════════════════
    3. EVENTS & TALKS (Community Archives / Keynotes / Hackathons)
@@ -305,7 +481,7 @@ export const portfolioData = {
   linkedin: "https://www.linkedin.com/in/sanidhya-vats-9344522b7/",
 
   about: {
-    narrative: `A Computer Science student at Maharaja Surajmal Institute of Technology with a strong foundation in full-stack development and machine learning engineering. My journey spans from architecting scalable web applications with modern frameworks to implementing sophisticated AI solutions. My work includes an LLM career recommendation engine at Square Educations, an autonomous coding agent harness, and infrastructure mutation testing. Through Geek Room, Google Developer Groups, and ISTE MSIT, I've mentored 50+ students, moderated 5+ hackathons, and helped onboard 250+ members.`,
+    narrative: `I study Computer Science at Maharaja Surajmal Institute of Technology and build AI tools that show their work. Harvest and GoHarness are coding agents that check their own changes. LinkIQ and SynapseIQ answer questions about data and show the SQL behind every answer. EvalCore tests whether an AI application is ready to ship. I also built an LLM career recommendation engine at Square Educations. Through Geek Room, Google Developer Groups and ISTE MSIT, I've mentored 50+ students, moderated 5+ hackathons and helped onboard 250+ members.`,
     highlights: [
       "Full-stack architecture with modern JavaScript/TypeScript ecosystem",
       "Machine learning systems using TensorFlow, PyTorch, and LLM integrations",
@@ -420,6 +596,7 @@ export const portfolioData = {
       { name: "Transformers" },
       { name: "LLMs" },
       { name: "RAG" },
+      { name: "MCP" },
       { name: "Prompt Engineering" },
       { name: "Vector Databases" },
       { name: "Ensemble Learning" },
@@ -436,7 +613,10 @@ export const portfolioData = {
       { name: "Kubernetes" },
       { name: "CI/CD" },
     ],
-    "Systems & Low-Level Languages": [
+    "Languages & Systems": [
+      { name: "Python" },
+      { name: "Go" },
+      { name: "Rust" },
       { name: "C", level: 85 },
       { name: "C++", level: 85 },
       { name: "Java", level: 85 },
@@ -444,6 +624,13 @@ export const portfolioData = {
       { name: "Networking", level: 80 },
     ],
   },
+
+  pillars: [
+    { figure: "keyboard", title: "Web apps", desc: "Full-stack products with Next.js, TypeScript and Node.js, from the interface to the API.", tech: ["Next.js", "TypeScript", "Node.js", "FastAPI", "PostgreSQL"] },
+    { figure: "relay", title: "Agents and AI", desc: "Coding agents, retrieval, LangGraph workflows and evaluation that can be checked.", tech: ["MCP", "LangGraph", "PyTorch", "Qdrant", "Hugging Face"] },
+    { figure: "settle", title: "Community", desc: "Hackathons, meetups and mentoring with Geek Room and GDG-MSIT.", tech: ["CodeKshetra 2.0", "Code Cubicle 5.0", "HackAvensis"] },
+    { figure: "cabinet", title: "Infrastructure", desc: "Containers, streaming pipelines and automated releases on AWS and Vercel.", tech: ["Docker", "AWS", "Kafka", "GitHub Actions", "Redis"] },
+  ] satisfies { figure: FigureName; title: string; desc: string; tech: string[] }[],
 
   featuredProjects,
   allprojects: allProjects,

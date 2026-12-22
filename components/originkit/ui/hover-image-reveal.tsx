@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import Figure from "@/components/figures/Figure";
+import type { FigureName } from "@/data/portfolio";
 import { useMediaQuery } from "@/lib/use-media-query";
 
 import { useRef, useState, type CSSProperties } from "react";
@@ -15,6 +17,8 @@ import {
 export interface HoverImageRevealItem {
   text?: string;
   image?: { src?: string; srcSet?: string; alt?: string };
+  /** Shown when the item has no image. */
+  figure?: FigureName;
   link?: string;
   index?: string;
   category?: string;
@@ -323,6 +327,10 @@ export default function HoverImageReveal({
                       display: "block",
                     }}
                   />
+                ) : item.figure ? (
+                  <div style={{ display: "grid", placeItems: "center", height: "100%", background: "var(--bg)" }}>
+                    <Figure name={item.figure} play={i === hovered} className="max-w-[340px]" />
+                  </div>
                 ) : (
                   <div
                     style={{
@@ -366,7 +374,7 @@ export default function HoverImageReveal({
             lineHeight: font.lineHeight || 1.05,
             letterSpacing: font.letterSpacing || "-0.02em",
             textTransform: font.textTransform || "uppercase",
-            whiteSpace: "nowrap",
+            textWrap: "balance",
             display: "block",
             color: currentColor,
             transition: "color 0.25s ease",
@@ -438,7 +446,7 @@ export default function HoverImageReveal({
                       fontFamily: "var(--font-display)",
                       fontWeight: 900,
                       fontSize: "clamp(1rem, 1.8vw, 1.5rem)",
-                      color: isHovered ? textColor : dimColor,
+                      color: isHovered ? textColor : anyActive ? dimColor : "var(--text-muted)",
                       transition: "color 0.25s ease",
                       letterSpacing: "0.02em",
                       flexShrink: 0,
@@ -461,7 +469,7 @@ export default function HoverImageReveal({
                 >
                   {itemCategory && (
                     <span
-                      className="label"
+                      className="label max-sm:hidden"
                       style={{
                         padding: "0.25rem 0.65rem",
                         borderRadius: "2px",
@@ -471,12 +479,11 @@ export default function HoverImageReveal({
                         background: isHovered
                           ? "rgba(26, 26, 26, 0.05)"
                           : "rgba(26, 26, 26, 0.04)",
-                        color: isHovered ? textColor : dimColor,
+                        color: isHovered ? textColor : anyActive ? dimColor : "var(--text-muted)",
                         transition: "all 0.25s ease",
                         fontWeight: 700,
                         letterSpacing: "0.08em",
                         whiteSpace: "nowrap",
-                        display: "inline-block",
                       }}
                     >
                       {itemCategory}
@@ -487,7 +494,7 @@ export default function HoverImageReveal({
                     animate={{
                       x: isHovered ? 4 : 0,
                       y: isHovered ? -4 : 0,
-                      color: isHovered ? textColor : dimColor,
+                      color: isHovered ? textColor : anyActive ? dimColor : "var(--text-muted)",
                     }}
                     transition={{ duration: 0.25, ease: [0.19, 1, 0.22, 1] }}
                     style={{

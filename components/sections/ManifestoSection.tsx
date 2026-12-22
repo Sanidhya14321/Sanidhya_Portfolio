@@ -3,7 +3,6 @@
 import { useMediaQuery } from "@/lib/use-media-query";
 
 import { useRef, useEffect, useState } from "react";
-import { portfolioData } from "@/data/portfolio";
 import { motion, useScroll, useTransform } from "framer-motion";
 
 export default function ManifestoSection() {
@@ -55,32 +54,6 @@ export default function ManifestoSection() {
           gap: "3rem",
         }}
       >
-        {/* Subtitle tag */}
-        <div
-          style={{
-            fontFamily: "var(--font-body)",
-            fontSize: "0.6875rem",
-            fontWeight: 600,
-            textTransform: "uppercase",
-            letterSpacing: "0.12em",
-            color: "rgba(232, 228, 220, 0.6)",
-            display: "flex",
-            alignItems: "center",
-            gap: "0.5rem",
-          }}
-        >
-          <span
-            style={{
-              width: "6px",
-              height: "6px",
-              borderRadius: "50%",
-              background: "var(--text-cream)",
-              display: "inline-block",
-            }}
-          />
-          ENGINEERING MANIFESTO
-        </div>
-
         {/* Main Display Statement */}
         <motion.div
           style={{
@@ -93,7 +66,9 @@ export default function ManifestoSection() {
             style={{
               fontFamily: "var(--font-display)",
               fontWeight: 900,
-              fontSize: "clamp(2.8rem, 7.5vw, 8rem)",
+              fontSize: "clamp(2.6rem, 7vw, 7.5rem)",
+              maxWidth: "18ch",
+              textWrap: "balance",
               textTransform: "uppercase",
               letterSpacing: "-0.03em",
               lineHeight: 0.9,
@@ -101,9 +76,7 @@ export default function ManifestoSection() {
               marginBottom: "2.5rem",
             }}
           >
-            BUILDING HIGH IMPACT <br />
-            AGENTIC AI &amp; SCALABLE <br />
-            SYSTEMS WITH PURPOSE
+            Coding agents that check their work. Answers you can trace to the source.
           </h2>
         </motion.div>
 
@@ -129,7 +102,7 @@ export default function ManifestoSection() {
                 color: "rgba(232, 228, 220, 0.85)",
               }}
             >
-              {portfolioData.about.narrative.slice(0, 240)}...
+              Harvest and GoHarness test their own changes. LinkIQ and SynapseIQ show the SQL behind every answer. EvalCore decides whether an AI app is ready to ship.
             </p>
           </div>
 
@@ -144,13 +117,13 @@ export default function ManifestoSection() {
                 lineHeight: 1.1,
               }}
             >
-              15,000+ DEVELOPERS ENGAGED
+              15,000+ DEVELOPERS REACHED
             </div>
             <p
               style={{
                 fontFamily: "var(--font-body)",
                 fontSize: "0.85rem",
-                color: "rgba(232, 228, 220, 0.6)",
+                color: "rgba(232, 228, 220, 0.75)",
                 textTransform: "uppercase",
                 letterSpacing: "0.05em",
               }}

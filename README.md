@@ -18,10 +18,10 @@ npm run verify
 
 ## Content and routes
 
-Update projects, experience, skills, and achievements in `data/portfolio.ts`. Projects automatically appear in the works archive, receive detail pages, and enter the sitemap. Preserve existing project IDs so published URLs keep working.
+Update projects, experience, skills, and achievements in `data/portfolio.ts`. Give each project a `figure`: the isometric line drawing shown on its card and page. Most are drawn for this site in `components/figures/drawings.ts` with the small kit in `kit.ts`; a few come from `@lucasmarkes/hairline` (MIT). To add one, name it in `FigureName` and register it in `components/figures/FigureView.tsx`. Screenshots (`shots`) are optional and each needs a caption, the most telling one first. Projects automatically appear in the works archive, receive detail pages, and enter the sitemap. Preserve existing project IDs so published URLs keep working.
 
 - `/`: portfolio homepage
-- `/works`: filterable projects and grid/reveal views
+- `/works`: filterable projects in grid and list views
 - `/about`: profile, experience, skills, and achievements
 - `/projects/[id]`: individual project details
 - `/resume`: original resume preview and PDF links
@@ -44,4 +44,4 @@ After deployment, verify the canonical domain, resume download, sitemap, and soc
 
 ## Animation verification
 
-After `npm run build`, install Chromium with `npx playwright install chromium` and run `npm run test:animations`. The suite starts a dedicated production server on port 3100 and checks the loader/hero sequence, completed sticky reveal, delayed route transitions, rapid event selection, keyboard access, offscreen playback, mobile layout, reduced motion, and rapid project-grid filtering. To use an existing Chromium binary, set `PLAYWRIGHT_EXECUTABLE_PATH` to its path.
+After `npm run build`, install Chromium with `npx playwright install chromium` and run `npm run test:animations`. The suite starts a dedicated production server on port 3100 and checks the loader/hero sequence, completed sticky reveal, delayed route transitions, rapid event selection, keyboard access, offscreen playback, mobile layout, reduced motion, rapid project-grid filtering, figures that answer the pointer, the hero desk scene, project screenshots, and headings that fit small phones. To use an existing Chromium binary, set `PLAYWRIGHT_EXECUTABLE_PATH` to its path.

@@ -2,6 +2,7 @@
 
 import { useMediaQuery } from "@/lib/use-media-query";
 
+import SectionHeader from "@/components/ui/SectionHeader";
 import { portfolioData } from "@/data/portfolio";
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
@@ -47,8 +48,6 @@ export default function ExperienceSection() {
     ["0px", `-${(totalItems - 1) * colWidth}px`]
   );
 
-  const pills = ["DEVELOPMENT", "COMMUNITY", "HACKATHONS"];
-
   // Key wave nodes along the bezier spine:
   // Item 0: Top wave crest (y: 200) -> Card is placed BELOW the wave (top: 480px)
   // Item 1: Bottom wave trough (y: 440) -> Card is placed ABOVE the wave (top: 40px)
@@ -78,97 +77,7 @@ export default function ExperienceSection() {
 
   return (
     <section id="experience" style={{ background: "transparent", width: "100%", position: "relative" }}>
-      {/* ── Giant Header Banner ── */}
-      <div
-        style={{
-          borderTop: "1px solid var(--border)",
-          padding: "clamp(2rem, 4vw, 3.5rem) clamp(1rem, 3vw, 2.5rem) clamp(1rem, 2vw, 2rem)",
-          width: "100%",
-          overflow: "hidden",
-        }}
-      >
-        <h2
-          style={{
-            fontFamily: "var(--font-display)",
-            fontWeight: 900,
-            fontSize: "clamp(4.5rem, 15vw, 18rem)",
-            textTransform: "uppercase",
-            letterSpacing: "-0.03em",
-            lineHeight: 0.82,
-            color: "var(--text)",
-            margin: 0,
-            whiteSpace: "nowrap",
-            width: "100%",
-          }}
-        >
-          EXPERIENCE
-        </h2>
-      </div>
-
-      {/* ── Subheader Bar with Live Journey Tracker ── */}
-      <div
-        style={{
-          borderTop: "1px solid var(--border)",
-          borderBottom: "1px solid var(--border)",
-          padding: "1rem clamp(1rem, 3vw, 2.5rem)",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          flexWrap: "wrap",
-          gap: "1rem",
-        }}
-      >
-        <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
-          <span
-            className="label"
-            style={{
-              color: "var(--text)",
-              fontWeight: 600,
-              letterSpacing: "0.12em",
-            }}
-          >
-            CAREER &amp; LEADERSHIP
-          </span>
-          <span
-            style={{
-              fontFamily: "var(--font-body)",
-              fontSize: "0.6875rem",
-              fontWeight: 700,
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
-              padding: "0.2rem 0.6rem",
-              borderRadius: "999px",
-              border: "1px solid var(--border)",
-              color: "var(--text)",
-            }}
-          >
-            INTERACTIVE JOURNEY →
-          </span>
-        </div>
-
-        {/* Right Pill Badges */}
-        <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", flexWrap: "wrap" }}>
-          {pills.map((pill) => (
-            <span
-              key={pill}
-              style={{
-                fontFamily: "var(--font-body)",
-                fontSize: "0.6875rem",
-                fontWeight: 700,
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
-                background: "var(--text)",
-                color: "var(--bg)",
-                padding: "0.35rem 0.85rem",
-                borderRadius: "999px",
-                display: "inline-block",
-              }}
-            >
-              {pill}
-            </span>
-          ))}
-        </div>
-      </div>
+      <SectionHeader title="Experience" label="Work and leadership" aside={`${totalItems} roles`} />
 
       {/* ── Desktop & Tablet View (Sticky Horizontal Wavy Scroll) ── */}
       <div data-experience-track className={useHorizontalTrack ? "hidden md:block" : "hidden"}>
@@ -506,10 +415,12 @@ export default function ExperienceSection() {
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "space-between",
+                  flexWrap: "wrap",
+                  gap: "0.4rem 1rem",
                   marginBottom: "0.6rem",
                 }}
               >
-                <div style={{ display: "flex", alignItems: "center", gap: "0.4rem" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: "0.4rem", whiteSpace: "nowrap" }}>
                   <span
                     style={{
                       fontFamily: "var(--font-display)",

@@ -162,7 +162,7 @@ export const Component = ({
                           fontSize: "clamp(1rem, 1.8vw, 1.5rem)",
                           letterSpacing: "0.02em",
                           color: isSelected ? "var(--text)" : "var(--text-muted)",
-                          opacity: isSelected ? 1 : 0.45,
+                          opacity: isSelected ? 1 : 0.8,
                           transition: "color 0.25s ease, opacity 0.25s ease",
                           flexShrink: 0
                         }}
@@ -180,12 +180,12 @@ export const Component = ({
                           letterSpacing: "-0.02em",
                           textTransform: "uppercase",
                           color: isSelected ? "var(--text)" : "var(--text-muted)",
-                          opacity: isSelected ? 1 : 0.35,
+                          opacity: isSelected ? 1 : 0.6,
                           margin: 0,
                           transition: "color 0.25s ease, opacity 0.25s ease, transform 0.3s cubic-bezier(0.19, 1, 0.22, 1)",
                         }}
                         className={cn(
-                          "truncate",
+                          "max-sm:break-words sm:truncate",
                           isSelected ? "translate-x-2 md:translate-x-3" : "group-hover:translate-x-1"
                         )}
                       >
@@ -197,6 +197,7 @@ export const Component = ({
                     <div className="flex items-center gap-3 shrink-0">
                       {item.role && (
                         <span
+                          className="max-sm:hidden"
                           style={{
                             fontFamily: "var(--font-body)",
                             fontWeight: 700,
@@ -210,7 +211,6 @@ export const Component = ({
                             background: isSelected ? "rgba(26, 26, 26, 0.06)" : "transparent",
                             transition: "all 0.25s ease",
                             whiteSpace: "nowrap",
-                            display: "inline-block",
                           }}
                         >
                           {item.role}
@@ -343,17 +343,6 @@ export const Component = ({
                 }}
               >
                 {activeItem?.num}
-              </span>
-              <span style={{ color: "var(--border)" }}>/</span>
-              <span
-                className="label"
-                style={{
-                  color: "var(--text)",
-                  fontWeight: 700,
-                  letterSpacing: "0.12em",
-                }}
-              >
-                ARCHIVE DOSSIER
               </span>
             </div>
 

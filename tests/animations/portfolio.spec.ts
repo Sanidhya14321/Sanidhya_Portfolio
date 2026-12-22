@@ -47,6 +47,7 @@ test("route veil waits for a delayed destination, then releases navigation", asy
 
 test("event previews finish after rapid selection and support keyboard input", async ({ page }) => {
   await page.goto("/");
+  await expect(page.locator(".loader-overlay")).toHaveCount(0);
   const rows = page.locator('#events li[role="button"]');
   await rows.nth(1).hover();
   await rows.nth(3).hover();
@@ -62,6 +63,7 @@ test("event previews finish after rapid selection and support keyboard input", a
 
 test("continuous decoration pauses when outside the viewport", async ({ page }) => {
   await page.goto("/");
+  await expect(page.locator(".loader-overlay")).toHaveCount(0);
   const marquee = page.locator(".marquee-inner").first();
   await expect(marquee).toHaveCSS("animation-play-state", "paused");
   await marquee.scrollIntoViewIfNeeded();
@@ -100,14 +102,80 @@ test("reduced motion removes sticky choreography and continuous decoration", asy
 test("project grid settles after rapid filtering and restores all cards", async ({ page }) => {
   await page.goto("/works");
   await expect(page.locator(".loader-overlay")).toHaveCount(0);
-  await page.getByRole("button", { name: "GRID", exact: true }).click();
+  await page.getByRole("button", { name: "grid", exact: true }).click();
   const cards = page.locator("[data-project-card]");
-  await expect(cards).toHaveCount(8);
-  await page.getByRole("button", { name: /^AGENTIC AI/ }).click();
-  await page.getByRole("button", { name: /^WEB DEV/ }).click();
-  await expect(cards).toHaveCount(2);
+  await expect(cards).toHaveCount(16);
+  await page.getByRole("button", { name: /^AGENTIC AI/i }).click();
+  await page.getByRole("button", { name: /^WEB DEV/i }).click();
+  await expect(cards).toHaveCount(4);
   await expect.poll(() => cards.evaluateAll(elements => elements.every(element => getComputedStyle(element).opacity === "1" && getComputedStyle(element).transform === "none"))).toBe(true);
-  await page.getByRole("button", { name: /^ALL/ }).click();
-  await expect(cards).toHaveCount(8);
+  await page.getByRole("button", { name: /^ALL/i }).click();
+  await expect(cards).toHaveCount(16);
   await expect.poll(() => cards.evaluateAll(elements => elements.every(element => getComputedStyle(element).opacity === "1" && getComputedStyle(element).transform === "none"))).toBe(true);
+});
+
+test("project figures answer the pointer and rest when it leaves", async ({ page }) => {
+  await page.goto("/works");
+  await expect(page.locator(".loader-overlay")).toHaveCount(0);
+  const figure = page.locator('.project-card [data-figure="terminal"]');
+  await figure.scrollIntoViewIfNeeded();
+  await expect(figure.locator("svg")).toBeVisible();
+  await page.mouse.move(0, 0);
+  const drawing = () => figure.locator("svg").evaluate(element => element.innerHTML);
+  const settled = async () => {
+    let last = "";
+    await expect.poll(async () => { const now = await drawing(); const same = now === last; last = now; return same; }, { intervals: [400] }).toBe(true);
+    return last;
+  };
+  const rest = await settled();
+  const box = (await figure.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height * 0.4, { steps: 5 });
+  await expect.poll(drawing).not.toBe(rest);
+  await page.mouse.move(0, 0);
+  await expect.poll(settled).toBe(rest);
+});
+
+test("nothing is cut off on small phones", async ({ browser }) => {
+  for (const width of [320, 390]) {
+    const page = await browser.newPage({ viewport: { width, height: 780 }, isMobile: true, hasTouch: true });
+    for (const path of ["/", "/works", "/about", "/projects/DataPipeline"]) {
+      await page.goto(`http://127.0.0.1:3100${path}`);
+      await expect(page.locator(".loader-overlay")).toHaveCount(0);
+      const clipped = await page.evaluate(() => [...document.querySelectorAll("h1, h2, h3, header a")]
+        .filter(element => element.getClientRects().length && !element.closest("[data-experience-track]"))
+        .filter(element => element.getBoundingClientRect().right > innerWidth + 1 || element.scrollWidth > element.clientWidth + 2 && getComputedStyle(element).display !== "inline")
+        .map(element => element.textContent));
+      expect(clipped, `${path} at ${width}px`).toEqual([]);
+    }
+    await page.close();
+  }
+});
+
+test("the desk scene types from the keyboard and moves the cursor with the mouse", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".loader-overlay")).toHaveCount(0);
+  const desk = page.locator('[data-figure="desk"] svg');
+  const box = (await desk.boundingBox())!;
+  const at = (x: number, y: number) => page.mouse.move(box.x + box.width * x, box.y + box.height * y, { steps: 6 });
+  const typed = desk.locator("text");
+  const cursor = desk.locator("path.sil.hi").nth(1);
+  await at(0.25, 0.63);
+  await expect(typed).toHaveText(/_$/);
+  const before = await typed.textContent();
+  await at(0.4, 0.72);
+  await expect(typed).not.toHaveText(before!);
+  await at(0.82, 0.85);
+  await page.waitForTimeout(800);
+  const left = await cursor.getAttribute("d");
+  await at(0.9, 0.9);
+  await expect.poll(() => cursor.getAttribute("d")).not.toBe(left);
+});
+
+test("project captions choose the screenshot", async ({ page }) => {
+  await page.goto("/projects/goharness");
+  await expect(page.locator(".loader-overlay")).toHaveCount(0);
+  const caption = page.getByRole("button", { name: "The command palette" });
+  await caption.click();
+  await expect(caption).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".shot-image img")).toHaveAttribute("alt", "The command palette");
 });

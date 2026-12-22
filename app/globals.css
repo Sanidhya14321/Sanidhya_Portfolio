@@ -635,3 +635,132 @@ html.has-custom-cursor *::after {
 .project-next h2 { margin-top: 0.75rem; font-size: clamp(2.5rem, 7vw, 6.5rem); overflow-wrap: break-word; text-wrap: balance; }
 .project-next .figure { max-width: 24rem; margin-inline: auto; }
 @media (min-width: 768px) { .project-next { grid-template-columns: 1fr 24rem; } }
+
+/* ── Events: photo prints filed in a drawer ──────────────────────────── */
+.event-drawer {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding: clamp(2rem, 4vw, 3.5rem) var(--gutter);
+}
+/* Capped by screen height, so the photo and the names under it fit on a short laptop. */
+.event-browse { width: 100%; max-width: 95vh; justify-self: center; container-type: inline-size; }
+.event-stage {
+  --w: 76cqw;
+  --h: calc(var(--w) * 0.75);
+  --look: 0deg;
+  position: relative;
+  height: 82cqw;
+  perspective: calc(var(--w) * 4);
+  perspective-origin: 50% 40%;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.event-scene {
+  position: absolute;
+  left: calc(50% - var(--w) / 2);
+  top: 11cqw;
+  width: var(--w);
+  height: var(--h);
+  transform-origin: 50% 100%;
+  transform: rotateX(-16deg) rotateY(var(--look));
+  transform-style: preserve-3d;
+  transition: transform 0.6s var(--ease-out-expo);
+  pointer-events: none;
+}
+.event-floor {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--hairline-mid);
+  background: repeating-linear-gradient(90deg, var(--hairline-lo) 0 1px, transparent 1px 20%);
+  transform-origin: 50% 100%;
+  transform: translateY(2px) rotateX(-90deg);
+}
+.event-print {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+  transform: translateZ(calc(var(--i) * var(--w) * -0.045));
+  transform-style: preserve-3d;
+  transition: transform 0.75s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+/* Each fallen print rests a little higher than the one before it, so they never cut through each other. */
+.event-print[data-down="true"] {
+  transform: translateZ(calc(var(--i) * var(--w) * -0.045)) rotateX(calc(-90deg + var(--i) * 0.8deg));
+}
+.event-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: clamp(4px, 1cqw, 9px) solid #F6F3EC;
+  outline: 1px solid var(--hairline-mid);
+  background: #F6F3EC;
+  backface-visibility: hidden;
+}
+.event-face img { object-fit: cover; object-position: 50% 62%; }
+.event-back {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 3cqw;
+  white-space: nowrap;
+  transform: rotateX(180deg);
+  font: 900 6cqw/0.9 var(--font-display);
+  text-transform: uppercase;
+  color: var(--text);
+}
+.event-tab {
+  position: absolute;
+  bottom: 100%;
+  left: calc(var(--i) * 100% / var(--n));
+  width: calc(100% / var(--n));
+  height: 5cqw;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--hairline-mid);
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+  background: #F6F3EC;
+  font: 900 clamp(0.75rem, 2.4cqw, 1.1rem)/1 var(--font-display);
+}
+.event-index { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border-top: 1px solid var(--border); }
+.event-index button {
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.8rem 0.5rem 0.8rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  text-align: left;
+  cursor: pointer;
+  font: 900 1rem/1.05 var(--font-display);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  box-shadow: inset 0 0 0 var(--text);
+  transition: color 0.25s ease, box-shadow 0.25s ease;
+}
+.event-index button[aria-pressed="true"] { color: var(--text); box-shadow: inset 0 3px 0 var(--text); }
+.event-notes { display: grid; align-content: center; }
+/* All notes share one cell, so the section keeps its height as they change. */
+.event-note { grid-area: 1 / 1; visibility: hidden; opacity: 0; transform: translateY(12px); transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s; }
+.event-note[data-active="true"] { visibility: visible; opacity: 1; transform: none; transition: opacity 0.45s ease 0.15s, transform 0.6s var(--ease-out-expo) 0.15s; }
+.event-note h3 {
+  margin: 0.6rem 0 1rem;
+  font: 900 clamp(2.4rem, 5vw, 5rem)/0.92 var(--font-display);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.event-text { max-width: 46ch; line-height: 1.6; color: var(--text-muted); }
+.event-note dl { display: flex; flex-wrap: wrap; gap: 0.8rem 2rem; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+.event-note dd { font-weight: 700; font-size: 0.875rem; }
+
+@media (max-width: 1023px) {
+  .event-browse { order: -1; }
+}
+@media (max-width: 639px) {
+  .event-name { display: none; }
+  .event-index button { padding-right: 0; align-items: center; }
+}
+@media (min-width: 1024px) {
+  .event-drawer { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); align-items: center; }
+}

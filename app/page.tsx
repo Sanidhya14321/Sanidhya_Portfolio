@@ -8,13 +8,13 @@ import EventsSection from "@/components/sections/EventsSection";
 import Marquee from "@/components/ui/Marquee";
 
 const marqueeItems = [
-  "FULL STACK DEVELOPER",
+  "AI ENGINEER",
   "·",
-  "ML ENGINEER",
+  "AGENTIC AI",
   "·",
-  "COMMUNITY LEADER",
+  "MACHINE LEARNING",
   "·",
-  "SYSTEM ARCHITECT",
+  "DEEP LEARNING",
   "·",
 ];
 
@@ -55,14 +55,14 @@ export default function Home() {
       {/* 4. Featured Works Section */}
       <ProjectsSection />
 
-      {/* 5. Events & Keynotes Section */}
-      <EventsSection />
-
-      {/* 6. Experience Timeline */}
+      {/* 5. Experience Timeline */}
       <ExperienceSection />
 
-      {/* 7. Skills Matrix */}
+      {/* 6. Skills Matrix */}
       <SkillsSection />
+
+      {/* 7. Events & Keynotes Section */}
+      <EventsSection />
 
       {/* 8. About Section */}
       <AboutSection />

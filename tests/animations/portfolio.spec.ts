@@ -104,13 +104,13 @@ test("project grid settles after rapid filtering and restores all cards", async 
   await expect(page.locator(".loader-overlay")).toHaveCount(0);
   await page.getByRole("button", { name: "grid", exact: true }).click();
   const cards = page.locator("[data-project-card]");
-  await expect(cards).toHaveCount(16);
+  await expect(cards).toHaveCount(18);
   await page.getByRole("button", { name: /^AGENTIC AI/i }).click();
   await page.getByRole("button", { name: /^WEB DEV/i }).click();
   await expect(cards).toHaveCount(4);
   await expect.poll(() => cards.evaluateAll(elements => elements.every(element => getComputedStyle(element).opacity === "1" && getComputedStyle(element).transform === "none"))).toBe(true);
   await page.getByRole("button", { name: /^ALL/i }).click();
-  await expect(cards).toHaveCount(16);
+  await expect(cards).toHaveCount(18);
   await expect.poll(() => cards.evaluateAll(elements => elements.every(element => getComputedStyle(element).opacity === "1" && getComputedStyle(element).transform === "none"))).toBe(true);
 });
 

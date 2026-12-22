@@ -102,12 +102,12 @@ function SceneTitle({ progress, still }: { progress: MotionValue<number>; still:
   return (
     <div className="hero-scene-title">
       <p>
-        <motion.span style={{ x: still ? 0 : labelLeft }}>Full stack &amp;&nbsp;</motion.span>
-        <motion.span style={{ x: still ? 0 : labelRight }}>AI Engineer</motion.span>
+        <motion.span style={{ x: still ? 0 : labelLeft }}>Agents, LLMs &amp;&nbsp;</motion.span>
+        <motion.span style={{ x: still ? 0 : labelRight }}>deep learning</motion.span>
       </p>
       <p className="display">
-        <motion.span style={{ x: still ? 0 : left }}>A full stack&nbsp;</motion.span>
-        <motion.span style={{ x: still ? 0 : right }}>developer</motion.span>
+        <motion.span style={{ x: still ? 0 : left }}>An AI &amp; ML&nbsp;</motion.span>
+        <motion.span style={{ x: still ? 0 : right }}>engineer</motion.span>
       </p>
     </div>
   );
@@ -145,7 +145,7 @@ export default function HeroSection() {
           <HeroName name={data.name} visible={visible} />
         </h1>
         <div className="hero-foot">
-          <p>I build coding agents, tools that let you question your data, and the tests that show whether they work.</p>
+          <p>AI and machine learning engineer. I build agents, LLM systems grounded in real data, and the tests that show whether they work.</p>
           <div className="hero-actions">
             <CapsuleLink href="/works" dir="up" solid small>See my work</CapsuleLink>
             <CapsuleLink href={`mailto:${data.email}`} small>Email me</CapsuleLink>

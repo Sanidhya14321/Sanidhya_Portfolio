@@ -2,8 +2,8 @@ export type FigureName =
   // From the Hairline package
   | "cabinet" | "keyboard" | "plug" | "relay" | "settle" | "slow" | "terminal"
   // Drawn for this site, in components/figures
-  | "answer" | "clapper" | "compass" | "debate" | "desk" | "green" | "microphone" | "mutants"
-  | "paper" | "plugins" | "quiz" | "sources" | "stamp" | "ticket" | "timeline";
+  | "answer" | "citations" | "clapper" | "compass" | "debate" | "desk" | "green" | "microphone" | "mutants"
+  | "network" | "paper" | "plugins" | "quiz" | "sources" | "stamp" | "ticket" | "timeline";
 
 export type PortfolioProject = {
   id: string;
@@ -24,9 +24,29 @@ export type PortfolioProject = {
 
 export const featuredProjects: PortfolioProject[] = [
   {
+    id: "harvest",
+    title: "Harvest",
+    field: "Agentic AI",
+    figure: "terminal",
+    description:
+      "An AI coding agent for the terminal, with language servers, debugging, session management and coordinated subagents in one workspace.",
+    tech: ["TypeScript", "Rust", "Bun", "N-API", "LSP", "Git"],
+    status: "Open source",
+    github: "https://github.com/Sanidhya14321/harvest",
+    demo: "",
+    howItWorks:
+      "Harvest works with several model providers and runs on macOS, Linux and Windows. A Rust core handles search, syntax analysis, terminal processes and patching. It is MIT licensed and built with two other contributors.",
+    highlights: [
+      { title: "Tests must really run", text: "Checks have to run against the modified files, and Git has to show that the work moved forward." },
+      { title: "Remembers what matters", text: "When a long session is compacted, active diffs, test records and code symbols are kept, using a local BM25 index with no external embeddings." },
+      { title: "Works in parallel", text: "Subagents work in isolated worktrees and return typed results." },
+    ],
+    shots: [],
+  },
+  {
     id: "linkiq",
     title: "LinkIQ",
-    field: "AI & Data",
+    field: "LLMs & RAG",
     figure: "sources",
     description:
       "Connect databases, files, REST and GraphQL APIs and MCP servers, then ask any of them, or all of them together, in plain English.",
@@ -48,24 +68,49 @@ export const featuredProjects: PortfolioProject[] = [
     ],
   },
   {
-    id: "harvest",
-    title: "Harvest",
-    field: "Agentic AI",
-    figure: "terminal",
+    id: "evalcore",
+    title: "EvalCore",
+    field: "ML & Evaluation",
+    figure: "plugins",
     description:
-      "An AI coding agent for the terminal, with language servers, debugging, session management and coordinated subagents in one workspace.",
-    tech: ["TypeScript", "Rust", "Bun", "N-API", "LSP", "Git"],
-    status: "Open source",
-    github: "https://github.com/Sanidhya14321/harvest",
-    demo: "",
+      "An evaluation service that decides whether an AI application is good enough to ship. One core, with a plugin for each kind of app.",
+    tech: ["Python", "FastAPI", "TypeScript", "Docker", "GitHub Actions"],
+    status: "Deployed",
+    github: "https://github.com/Sanidhya14321/pluggable-evaluation-service",
+    demo: "https://evalcore-web.vercel.app/",
     howItWorks:
-      "Harvest works with several model providers and runs on macOS, Linux and Windows. A Rust core handles search, syntax analysis, terminal processes and patching. It is MIT licensed and built with two other contributors.",
+      "A plugin brings a connector that calls the target and the checks that judge what came back. Adding one needs no edits to the core. Plugins cover RAG bots, tabular classifiers and scoped chatbots.",
     highlights: [
-      { title: "Tests must really run", text: "Checks have to run against the modified files, and Git has to show that the work moved forward." },
-      { title: "Remembers what matters", text: "When a long session is compacted, active diffs, test records and code symbols are kept, using a local BM25 index with no external embeddings." },
-      { title: "Works in parallel", text: "Subagents work in isolated worktrees and return typed results." },
+      { title: "Four honest verdicts", text: "Pass, fail, not applicable and error. An error counts as a failure, and a missing value never counts as zero." },
+      { title: "Frozen test sets", text: "Sets are frozen, hashed and reviewed before a run can certify against them." },
+      { title: "Traceable failures", text: "Each failing check links to the failing case, its input and the raw response." },
     ],
-    shots: [],
+    shots: [
+      { src: "/projects/evalcore-1.jpg", width: 1600, height: 1000, caption: "The home page asks the one question the service answers" },
+      { src: "/projects/evalcore-2.jpg", width: 1600, height: 1000, caption: "Six ways in, from reading a verdict to adding a new kind of application" },
+    ],
+  },
+  {
+    id: "crmind",
+    title: "CRMind",
+    field: "LLMs & RAG",
+    figure: "citations",
+    description:
+      "A retrieval system for company research. Agents find leads and write account briefs from crawled sources, and attach the evidence they used.",
+    tech: ["Python", "LangGraph", "FastAPI", "pgvector", "FastEmbed", "PostgreSQL", "Groq API", "Redis"],
+    github: "https://github.com/Sanidhya14321/Search-Gateway",
+    demo: "https://search-gateway-tau.vercel.app/",
+    howItWorks:
+      "CRMind first matches a name to one company or person. It then runs vector and keyword search over the crawled text, merges both lists with reciprocal rank fusion, and gives the best passages to a LangGraph agent.",
+    highlights: [
+      { title: "Hybrid retrieval", text: "Embeddings in pgvector and PostgreSQL full-text search are fused, so exact names and loose descriptions both work." },
+      { title: "Ranks by more than similarity", text: "The final score weighs semantic match with freshness, source trust and authority." },
+      { title: "Says when it does not know", text: "With no evidence, the research agent returns an explicit degraded result, and facts without a citation raise a warning." },
+      { title: "Five agent workflows", text: "Lead finding, account briefs, enrichment, research and operations debugging." },
+    ],
+    shots: [
+      { src: "/projects/crmind-1.jpg", width: 1600, height: 1000, caption: "The home page, with the scoring signals and the retrieval steps" },
+    ],
   },
   {
     id: "goharness",
@@ -93,32 +138,36 @@ export const featuredProjects: PortfolioProject[] = [
     ],
   },
   {
-    id: "evalcore",
-    title: "EvalCore",
-    field: "AI & Data",
-    figure: "plugins",
+    id: "ai-mastery-hub",
+    title: "AI Mastery Hub",
+    field: "ML & Evaluation",
+    figure: "network",
     description:
-      "An evaluation service that decides whether an AI application is good enough to ship. One core, with a plugin for each kind of app.",
-    tech: ["Python", "FastAPI", "TypeScript", "Docker", "GitHub Actions"],
-    status: "Deployed",
-    github: "https://github.com/Sanidhya14321/pluggable-evaluation-service",
-    demo: "https://evalcore-web.vercel.app/",
+      "An interactive course in machine learning and deep learning, from gradient descent to transformers, with visual models you can change.",
+    tech: ["TypeScript", "React", "Three.js", "Recharts", "KaTeX", "Gemini API"],
+    status: "Live",
+    github: "https://github.com/Sanidhya14321/ML_Docs",
+    demo: "https://ml-docs-eight.vercel.app/",
     howItWorks:
-      "A plugin brings a connector that calls the target and the checks that judge what came back. Adding one needs no edits to the core. Plugins cover RAG bots, tabular classifiers and scoped chatbots.",
+      "Each topic pairs the maths with a visual and example code. The clustering and dimensionality lessons compute their results in the browser as you move the controls. The neural network lessons are animated explanations, and the project lab simulates its Python console.",
     highlights: [
-      { title: "Four honest verdicts", text: "Pass, fail, not applicable and error. An error counts as a failure, and a missing value never counts as zero." },
-      { title: "Frozen test sets", text: "Sets are frozen, hashed and reviewed before a run can certify against them." },
-      { title: "Traceable failures", text: "Each failing check links to the failing case, its input and the raw response." },
+      { title: "Deep learning, drawn", text: "Perceptrons, backpropagation, convolutions, LSTMs, embeddings and transformer attention." },
+      { title: "Algorithms you can poke", text: "K-means, DBSCAN and PCA are written from scratch in TypeScript." },
+      { title: "Beyond supervised learning", text: "Covers bandits, Q-learning, policy gradients and actor-critic methods." },
     ],
     shots: [
-      { src: "/projects/evalcore-1.jpg", width: 1600, height: 1000, caption: "The home page asks the one question the service answers" },
-      { src: "/projects/evalcore-2.jpg", width: 1600, height: 1000, caption: "Six ways in, from reading a verdict to adding a new kind of application" },
+      { src: "/projects/mlhub-1.jpg", width: 1600, height: 1000, caption: "K-means clustering, recomputed as you change the number of clusters" },
+      { src: "/projects/mlhub-2.jpg", width: 1600, height: 1000, caption: "The attention lesson: query, key and value" },
+      { src: "/projects/mlhub-3.jpg", width: 1600, height: 1000, caption: "The course dashboard" },
     ],
   },
+];
+
+export const allProjects: PortfolioProject[] = [
   {
     id: "synapseiq",
     title: "SynapseIQ",
-    field: "AI & Data",
+    field: "LLMs & RAG",
     figure: "answer",
     description:
       "Ask a PostgreSQL database a question in plain English and get the number, a chart, the exact SQL and the access rules behind it.",
@@ -138,9 +187,77 @@ export const featuredProjects: PortfolioProject[] = [
     ],
   },
   {
+    id: "DataPipeline",
+    title: "Real-Time Web Data Ingestion Pipeline",
+    field: "LLMs & RAG",
+    figure: "slow",
+    description:
+      "A financial data pipeline that collects content from many sources, enriches it with language models and makes it searchable by meaning.",
+    tech: ["Python", "FastAPI", "Apache Kafka", "PostgreSQL", "Qdrant", "Redis", "Groq API", "Docker", "Kubernetes", "React", "Vite"],
+    status: "In Development",
+    github: "https://github.com/Sanidhya14321/data-pipeline",
+    demo: "https://data-pipeline-one.vercel.app/",
+    howItWorks:
+      "Connectors fetch from each source every five minutes, drop duplicates and send the rest to Kafka. A worker checks quality, classifies, extracts entities and summarises, then stores the result in PostgreSQL and indexes it in Qdrant.",
+    highlights: [
+      { title: "Many sources, one stream", text: "RSS feeds, SEC EDGAR and news APIs all arrive through the same Kafka topics." },
+      { title: "Enriched on the way in", text: "Automated Groq summarisation raised processing throughput by 40%." },
+      { title: "Keeps answering", text: "If vector search is unavailable, it falls back to Groq and live web scraping." },
+    ],
+    shots: [
+      { src: "/data-pipeline/5.png", width: 1901, height: 963, caption: "Semantic search results, each with its source" },
+      { src: "/data-pipeline/4.png", width: 1901, height: 963, caption: "The production dashboard, with system health and connectors" },
+      { src: "/data-pipeline/1.png", width: 1901, height: 963, caption: "The home page" },
+      { src: "/data-pipeline/3.png", width: 1901, height: 963, caption: "What the platform offers" },
+    ],
+  },
+  {
+    id: "debate-app",
+    title: "Debate App",
+    field: "LLMs & RAG",
+    figure: "debate",
+    description:
+      "A live debate arena where an AI judge scores each argument as it is made, with tournaments and a leaderboard.",
+    tech: ["Next.js", "TypeScript", "Socket.IO", "Express", "PostgreSQL", "LangChain", "Groq API"],
+    status: "Deployed",
+    github: "https://github.com/Sanidhya14321/Debate-App-1",
+    demo: "https://debate-app-1.vercel.app/",
+    howItWorks:
+      "Two people argue in real time over WebSockets. A judge built on Groq and LangChain scores clarity, sentiment and vocabulary, and a local fallback takes over if the model cannot be reached.",
+    highlights: [
+      { title: "Scored as you speak", text: "Every argument gets a score and feedback the moment it is submitted." },
+      { title: "Made for competition", text: "Tournaments with brackets, a global leaderboard, badges and debate history." },
+      { title: "Built to grow", text: "Designed to support more than 1,000 people at once." },
+    ],
+    shots: [
+      { src: "/Debate-App/main.png", width: 1915, height: 950, caption: "The home page, with a live view of the arena" },
+    ],
+  },
+  {
+    id: "career-compass",
+    title: "CareerCompass",
+    field: "LLMs & RAG",
+    figure: "compass",
+    description:
+      "A career guidance site: take an AI assessment, explore career paths and get counselling in one place.",
+    tech: ["React", "Express", "MongoDB", "Firebase", "OpenAI API", "Framer Motion"],
+    github: "https://github.com/Sanidhya14321/CareerCompass",
+    demo: "",
+    howItWorks:
+      "You answer an assessment about your skills and interests, and the site suggests paths to explore. Each one leads to learning resources and to a counsellor if you want to talk it through.",
+    highlights: [
+      { title: "Starts with you", text: "An AI assessment turns skills and interests into suggested directions." },
+      { title: "Hundreds of paths", text: "Browse careers by industry, with learning resources for each." },
+      { title: "People, too", text: "Counselling sits next to the automated advice." },
+    ],
+    shots: [
+      { src: "/CareerCompass/1.png", width: 1904, height: 960, caption: "The home page, with the ways to start exploring" },
+    ],
+  },
+  {
     id: "undertone",
     title: "Undertone",
-    field: "Creative Tools",
+    field: "AI Media",
     figure: "microphone",
     description:
       "A voice studio and browser companion for Fish Audio: direct speech, cast dialogue, clone a permitted voice and export subtitles.",
@@ -160,13 +277,30 @@ export const featuredProjects: PortfolioProject[] = [
       { src: "/projects/undertone-2.jpg", width: 1600, height: 1000, caption: "The landing page" },
     ],
   },
-];
-
-export const allProjects: PortfolioProject[] = [
+  {
+    id: "video-forge",
+    title: "Video Forge",
+    field: "Agentic AI",
+    figure: "clapper",
+    description:
+      "A plugin that teaches Claude Code and Codex to write short films in code, then renders them locally with Remotion and FFmpeg.",
+    tech: ["TypeScript", "Python", "Remotion", "FFmpeg", "Claude Code", "Codex"],
+    status: "Open source",
+    github: "https://github.com/Sanidhya14321/video-forge",
+    demo: "",
+    howItWorks:
+      "The agent writes React with HTML, SVG, Canvas and WebGL layers, and everything stays editable. Each reference explains one motion mechanism, its timing and how it can fail.",
+    highlights: [
+      { title: "Nine shared skills", text: "They cover directing, setup, planning and review." },
+      { title: "Examples to take apart", text: "Six motion studies and a complete example film ship as editable projects." },
+      { title: "Fits your agent", text: "Installs in Claude Code, Codex and other hosts that support agent skills." },
+    ],
+    shots: [],
+  },
   {
     id: "cueframe",
     title: "Cueframe",
-    field: "Creative Tools",
+    field: "AI Media",
     figure: "timeline",
     description:
       "A video studio built on Remotion. Browse animation clips, edit them on a multi-track timeline and export finished video.",
@@ -185,45 +319,6 @@ export const allProjects: PortfolioProject[] = [
       { src: "/projects/cueframe-3.jpg", width: 1280, height: 905, caption: "Animation controls built from the clip's own schema" },
       { src: "/projects/cueframe-2.jpg", width: 1280, height: 905, caption: "Exporting a project from the editor" },
     ],
-  },
-  {
-    id: "video-forge",
-    title: "Video Forge",
-    field: "Creative Tools",
-    figure: "clapper",
-    description:
-      "A plugin that teaches Claude Code and Codex to write short films in code, then renders them locally with Remotion and FFmpeg.",
-    tech: ["TypeScript", "Python", "Remotion", "FFmpeg", "Claude Code", "Codex"],
-    status: "Open source",
-    github: "https://github.com/Sanidhya14321/video-forge",
-    demo: "",
-    howItWorks:
-      "The agent writes React with HTML, SVG, Canvas and WebGL layers, and everything stays editable. Each reference explains one motion mechanism, its timing and how it can fail.",
-    highlights: [
-      { title: "Nine shared skills", text: "They cover directing, setup, planning and review." },
-      { title: "Examples to take apart", text: "Six motion studies and a complete example film ship as editable projects." },
-      { title: "Fits your agent", text: "Installs in Claude Code, Codex and other hosts that support agent skills." },
-    ],
-    shots: [],
-  },
-  {
-    id: "battle-golf",
-    title: "Battle Golf",
-    field: "Web Development",
-    figure: "green",
-    description:
-      "A desktop browser golf brawler. Up to eight players swing at the same time across three holes.",
-    tech: ["TypeScript", "React", "Three.js", "Rapier", "Colyseus", "Blender"],
-    github: "https://github.com/Sanidhya14321/battle-golf",
-    demo: "",
-    howItWorks:
-      "Physics runs at 60 Hz on the server and snapshots go out at 20 Hz. The client predicts the local golfer and replays inputs once the server confirms them.",
-    highlights: [
-      { title: "Always a full game", text: "Public and private parties, with bots filling empty places." },
-      { title: "Hard to cheat", text: "The server measures the charge time, so a client cannot fake a stronger shot." },
-      { title: "Six items", text: "Homing rockets, landmines, freeze bombs, shields, spring boots and coffee boosts." },
-    ],
-    shots: [],
   },
   {
     id: "oasis",
@@ -267,72 +362,23 @@ export const allProjects: PortfolioProject[] = [
     ],
   },
   {
-    id: "DataPipeline",
-    title: "Real-Time Web Data Ingestion Pipeline",
-    field: "Agentic AI",
-    figure: "slow",
+    id: "battle-golf",
+    title: "Battle Golf",
+    field: "Web Development",
+    figure: "green",
     description:
-      "A financial data pipeline that collects content from many sources, enriches it with language models and makes it searchable by meaning.",
-    tech: ["Python", "FastAPI", "Apache Kafka", "PostgreSQL", "Qdrant", "Redis", "Groq API", "Docker", "Kubernetes", "React", "Vite"],
-    status: "In Development",
-    github: "https://github.com/Sanidhya14321/data-pipeline",
-    demo: "https://data-pipeline-one.vercel.app/",
-    howItWorks:
-      "Connectors fetch from each source every five minutes, drop duplicates and send the rest to Kafka. A worker checks quality, classifies, extracts entities and summarises, then stores the result in PostgreSQL and indexes it in Qdrant.",
-    highlights: [
-      { title: "Many sources, one stream", text: "RSS feeds, SEC EDGAR and news APIs all arrive through the same Kafka topics." },
-      { title: "Enriched on the way in", text: "Automated Groq summarisation raised processing throughput by 40%." },
-      { title: "Keeps answering", text: "If vector search is unavailable, it falls back to Groq and live web scraping." },
-    ],
-    shots: [
-      { src: "/data-pipeline/5.png", width: 1901, height: 963, caption: "Semantic search results, each with its source" },
-      { src: "/data-pipeline/4.png", width: 1901, height: 963, caption: "The production dashboard, with system health and connectors" },
-      { src: "/data-pipeline/1.png", width: 1901, height: 963, caption: "The home page" },
-      { src: "/data-pipeline/3.png", width: 1901, height: 963, caption: "What the platform offers" },
-    ],
-  },
-  {
-    id: "debate-app",
-    title: "Debate App",
-    field: "Agentic AI",
-    figure: "debate",
-    description:
-      "A live debate arena where an AI judge scores each argument as it is made, with tournaments and a leaderboard.",
-    tech: ["Next.js", "TypeScript", "Socket.IO", "Express", "PostgreSQL", "LangChain", "Groq API"],
-    status: "Deployed",
-    github: "https://github.com/Sanidhya14321/Debate-App-1",
-    demo: "https://debate-app-1.vercel.app/",
-    howItWorks:
-      "Two people argue in real time over WebSockets. A judge built on Groq and LangChain scores clarity, sentiment and vocabulary, and a local fallback takes over if the model cannot be reached.",
-    highlights: [
-      { title: "Scored as you speak", text: "Every argument gets a score and feedback the moment it is submitted." },
-      { title: "Made for competition", text: "Tournaments with brackets, a global leaderboard, badges and debate history." },
-      { title: "Built to grow", text: "Designed to support more than 1,000 people at once." },
-    ],
-    shots: [
-      { src: "/Debate-App/main.png", width: 1915, height: 950, caption: "The home page, with a live view of the arena" },
-    ],
-  },
-  {
-    id: "career-compass",
-    title: "CareerCompass",
-    field: "AI & Data",
-    figure: "compass",
-    description:
-      "A career guidance site: take an AI assessment, explore career paths and get counselling in one place.",
-    tech: ["React", "Express", "MongoDB", "Firebase", "OpenAI API", "Framer Motion"],
-    github: "https://github.com/Sanidhya14321/CareerCompass",
+      "A desktop browser golf brawler. Up to eight players swing at the same time across three holes.",
+    tech: ["TypeScript", "React", "Three.js", "Rapier", "Colyseus", "Blender"],
+    github: "https://github.com/Sanidhya14321/battle-golf",
     demo: "",
     howItWorks:
-      "You answer an assessment about your skills and interests, and the site suggests paths to explore. Each one leads to learning resources and to a counsellor if you want to talk it through.",
+      "Physics runs at 60 Hz on the server and snapshots go out at 20 Hz. The client predicts the local golfer and replays inputs once the server confirms them.",
     highlights: [
-      { title: "Starts with you", text: "An AI assessment turns skills and interests into suggested directions." },
-      { title: "Hundreds of paths", text: "Browse careers by industry, with learning resources for each." },
-      { title: "People, too", text: "Counselling sits next to the automated advice." },
+      { title: "Always a full game", text: "Public and private parties, with bots filling empty places." },
+      { title: "Hard to cheat", text: "The server measures the charge time, so a client cannot fake a stronger shot." },
+      { title: "Six items", text: "Homing rockets, landmines, freeze bombs, shields, spring boots and coffee boosts." },
     ],
-    shots: [
-      { src: "/CareerCompass/1.png", width: 1904, height: 960, caption: "The home page, with the ways to start exploring" },
-    ],
+    shots: [],
   },
   {
     id: "cs-assessment",
@@ -418,13 +464,13 @@ export type PortfolioEvent = {
 export const eventsData: PortfolioEvent[] = [
   {
     num: "01",
-    name: "BUILD-UP IDEATHON",
-    clipId: "clip-bento",
-    image: "/my_pics/Build-Up_Ideathon.jpeg",
-    role: "ORGANIZER & HOST",
-    date: "2026",
-    location: "MSIT, DELHI",
-    description: "Organized an Ideathon featuring a Microsoft guest speaker with 100+ participants."
+    name: "KAGGLE DAYS",
+    clipId: "clip-matrix",
+    image: "/my_pics/Kaggle-days_Meetup.jpeg",
+    role: "ORGANIZER",
+    date: "2025",
+    location: "GTBIT, DELHI",
+    description: "Hands-on machine learning masterclass covering competitive Kaggle pipelines, feature engineering, and model evaluation."
   },
   {
     num: "02",
@@ -438,23 +484,23 @@ export const eventsData: PortfolioEvent[] = [
   },
   {
     num: "03",
-    name: "KAGGLE DAYS",
-    clipId: "clip-matrix",
-    image: "/my_pics/Kaggle-days_Meetup.jpeg",
-    role: "ORGANIZER",
-    date: "2025",
-    location: "GTBIT, DELHI",
-    description: "Hands-on machine learning masterclass covering competitive Kaggle pipelines, feature engineering, and model evaluation."
-  },
-  {
-    num: "04",
     name: "HACKSMART 2026",
     clipId: "clip-portal",
     image: "/my_pics/hacksmart.jpeg",
     role: "ORGANIZER & MENTOR",
     date: "2026",
     location: "BATTERY SMART OFFICE, GURUGRAM",
-    description: "36-hour hackathon sprint driving technical evaluation, architecture mentorship, and live judging for 100+ submitted projects."
+    description: "36-hour AI hackathon sprint driving technical evaluation, architecture mentorship, and live judging for 100+ submitted projects."
+  },
+  {
+    num: "04",
+    name: "BUILD-UP IDEATHON",
+    clipId: "clip-bento",
+    image: "/my_pics/Build-Up_Ideathon.jpeg",
+    role: "ORGANIZER & HOST",
+    date: "2026",
+    location: "MSIT, DELHI",
+    description: "Organized an Ideathon featuring a Microsoft guest speaker with 100+ participants."
   },
   {
     num: "05",
@@ -465,7 +511,7 @@ export const eventsData: PortfolioEvent[] = [
     date: "2025",
     location: "MICROSOFT OFFICE, GURUGRAM",
     description: "Community summit fostering open-source collaboration, full-stack workshops, and tech networking across university campuses."
-  }
+  },
 ];
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -475,30 +521,16 @@ export const eventsData: PortfolioEvent[] = [
    ═══════════════════════════════════════════════════════════════════════════ */
 export const portfolioData = {
   name: "Sanidhya Vats",
-  title: "Full Stack Developer & ML Engineer",
+  title: "AI & Machine Learning Engineer",
   email: "sanidhya14321@gmail.com",
   github: "https://github.com/Sanidhya14321",
   linkedin: "https://www.linkedin.com/in/sanidhya-vats-9344522b7/",
 
   about: {
-    narrative: `I study Computer Science at Maharaja Surajmal Institute of Technology and build AI tools that show their work. Harvest and GoHarness are coding agents that check their own changes. LinkIQ and SynapseIQ answer questions about data and show the SQL behind every answer. EvalCore tests whether an AI application is ready to ship. I also built an LLM career recommendation engine at Square Educations. Through Geek Room, Google Developer Groups and ISTE MSIT, I've mentored 50+ students, moderated 5+ hackathons and helped onboard 250+ members.`,
-    highlights: [
-      "Full-stack architecture with modern JavaScript/TypeScript ecosystem",
-      "Machine learning systems using TensorFlow, PyTorch, and LLM integrations",
-      "Developer community leadership with measurable impact",
-      "Production-grade applications deployed on AWS, Vercel, and containerized environments",
-    ],
+    narrative: `I'm an AI and machine learning engineer studying Computer Science at Maharaja Surajmal Institute of Technology. I build agents and language model systems that show their work. Harvest and GoHarness are coding agents that check their own changes. LinkIQ and CRMind answer questions from real sources and show the evidence. EvalCore tests whether an AI application is ready to ship. At Square Educations I built an LLM career recommendation engine with NLP classifiers. I also teach: AI Mastery Hub explains deep learning visually, and I've mentored 50+ students in AI and development.`,
   },
 
   experience: [
-    {
-      title: "Growth & Operations Engineer",
-      company: "Geek Room",
-      period: "Aug. 2026 - Present",
-      description: "Managed community network expansion across regional groups and built event websites and registration flows that converted outreach into signups.",
-      impact: "Coordinated regional community growth and maintained event registration infrastructure",
-      tech: ["Web Development", "Community Operations", "Registration Flows"],
-    },
     {
       title: "AI Engineer",
       company: "Square Educations",
@@ -506,6 +538,14 @@ export const portfolioData = {
       description: "Built an LLM recommendation engine using NLP classifiers on aptitude and reasoning data to generate tailored career trajectories.",
       impact: "Raised Pytest coverage from 65% to 85% and reduced deployment time by 20% through automated CI/CD",
       tech: ["LLMs", "NLP", "Python", "Pytest", "CI/CD"],
+    },
+    {
+      title: "Growth & Operations Engineer",
+      company: "Geek Room",
+      period: "Aug. 2026 - Present",
+      description: "Managed community network expansion across regional groups and built event websites and registration flows that converted outreach into signups.",
+      impact: "Coordinated regional community growth and maintained event registration infrastructure",
+      tech: ["Web Development", "Community Operations", "Registration Flows"],
     },
     {
       title: "Head of Development",
@@ -541,95 +581,92 @@ export const portfolioData = {
     institution: "Maharaja Surajmal Institute of Technology (MSIT)",
     period: "2023 - 2027",
     achievements: [
-      "Focus on Software Engineering, AI/ML, and Systems Design",
+      "Focus on AI/ML, Software Engineering, and Systems Design",
       "Active participant in technical clubs and hackathons",
     ],
   },
 
   skills: {
-    "Frontend & UI Engineering": [
-      { name: "TypeScript", level: 90 },
-      { name: "JavaScript", level: 95 },
-      { name: "React.js", level: 95 },
-      { name: "Next.js", level: 90 },
-      { name: "Vite", level: 85 },
-      { name: "Tailwind CSS", level: 95 },
-      { name: "Framer Motion", level: 85 },
-      { name: "Three.js", level: 75 },
-      { name: "Redux.js", level: 85 },
-      { name: "RTK Query", level: 80 },
-    ],
-    "Backend & Systems Architecture": [
-      { name: "Node.js", level: 90 },
-      { name: "Express.js", level: 90 },
-      { name: "FastAPI", level: 85 },
-      { name: "Flask", level: 85 },
-      { name: "Socket.IO", level: 80 },
-      { name: "RESTful APIs", level: 95 },
-      { name: "JWT", level: 90 },
-      { name: "Bcrypt.js", level: 85 },
-      { name: "NextAuth", level: 80 },
-    ],
-    "Data Management & Storage": [
-      { name: "MongoDB", level: 90 },
-      { name: "Mongoose ODM", level: 90 },
-      { name: "Firebase", level: 85 },
-      { name: "PostgreSQL", level: 85 },
-      { name: "MySQL", level: 85 },
-      { name: "Redis", level: 80 },
-      { name: "Supabase", level: 80 },
-      { name: "Apache Kafka" },
-      { name: "Qdrant" },
-      { name: "Prisma ORM" },
-    ],
-    "Machine Learning & AI Engineering": [
-      { name: "NumPy", level: 90 },
-      { name: "Pandas", level: 90 },
-      { name: "Scikit-learn", level: 85 },
-      { name: "TensorFlow", level: 85 },
-      { name: "PyTorch", level: 85 },
-      { name: "Hugging Face", level: 80 },
-      { name: "LangChain", level: 80 },
-      { name: "LangGraph", level: 75 },
-      { name: "Google Gemini API", level: 85 },
-      { name: "OpenAI API", level: 85 },
-      { name: "Transformers" },
+    "Agents & LLMs": [
       { name: "LLMs" },
-      { name: "RAG" },
+      { name: "LangGraph" },
+      { name: "LangChain" },
       { name: "MCP" },
+      { name: "RAG" },
       { name: "Prompt Engineering" },
-      { name: "Vector Databases" },
+      { name: "OpenAI API" },
+      { name: "Google Gemini API" },
+      { name: "Groq API" },
+    ],
+    "Machine Learning & Deep Learning": [
+      { name: "PyTorch" },
+      { name: "TensorFlow" },
+      { name: "Transformers" },
+      { name: "Hugging Face" },
+      { name: "Scikit-learn" },
+      { name: "NumPy" },
+      { name: "Pandas" },
+      { name: "NLP" },
       { name: "Ensemble Learning" },
     ],
-    "DevOps & Developer Productivity": [
-      { name: "Git", level: 95 },
-      { name: "GitHub", level: 95 },
-      { name: "Docker", level: 85 },
-      { name: "GitHub Actions", level: 85 },
-      { name: "AWS", level: 80 },
-      { name: "Vercel", level: 90 },
-      { name: "Heroku", level: 80 },
-      { name: "Postman", level: 90 },
+    "Data & Retrieval": [
+      { name: "Vector Databases" },
+      { name: "Qdrant" },
+      { name: "pgvector" },
+      { name: "Apache Kafka" },
+      { name: "PostgreSQL" },
+      { name: "MongoDB" },
+      { name: "MySQL" },
+      { name: "Redis" },
+      { name: "Supabase" },
+      { name: "Firebase" },
+    ],
+    "MLOps & Infrastructure": [
+      { name: "Docker" },
       { name: "Kubernetes" },
+      { name: "AWS" },
+      { name: "GitHub Actions" },
       { name: "CI/CD" },
+      { name: "Pytest" },
+      { name: "Vercel" },
+      { name: "Git" },
+      { name: "GitHub" },
+      { name: "Postman" },
     ],
     "Languages & Systems": [
       { name: "Python" },
+      { name: "TypeScript" },
+      { name: "JavaScript" },
       { name: "Go" },
       { name: "Rust" },
-      { name: "C", level: 85 },
-      { name: "C++", level: 85 },
-      { name: "Java", level: 85 },
-      { name: "Operating Systems", level: 80 },
-      { name: "Networking", level: 80 },
+      { name: "C" },
+      { name: "C++" },
+      { name: "Java" },
+      { name: "Operating Systems" },
+      { name: "Networking" },
+    ],
+    "Backend & Web": [
+      { name: "FastAPI" },
+      { name: "Flask" },
+      { name: "Node.js" },
+      { name: "Express.js" },
+      { name: "Socket.IO" },
+      { name: "RESTful APIs" },
+      { name: "Prisma ORM" },
+      { name: "Next.js" },
+      { name: "React.js" },
+      { name: "Tailwind CSS" },
+      { name: "Redux.js" },
+      { name: "Framer Motion" },
+      { name: "Three.js" },
     ],
   },
 
   pillars: [
-    { figure: "keyboard", title: "Web apps", desc: "Full-stack products with Next.js, TypeScript and Node.js, from the interface to the API.", tech: ["Next.js", "TypeScript", "Node.js", "FastAPI", "PostgreSQL"] },
-    { figure: "relay", title: "Agents and AI", desc: "Coding agents, retrieval, LangGraph workflows and evaluation that can be checked.", tech: ["MCP", "LangGraph", "PyTorch", "Qdrant", "Hugging Face"] },
-    { figure: "settle", title: "Community", desc: "Hackathons, meetups and mentoring with Geek Room and GDG-MSIT.", tech: ["CodeKshetra 2.0", "Code Cubicle 5.0", "HackAvensis"] },
-    { figure: "cabinet", title: "Infrastructure", desc: "Containers, streaming pipelines and automated releases on AWS and Vercel.", tech: ["Docker", "AWS", "Kafka", "GitHub Actions", "Redis"] },
+    { figure: "relay", title: "Agentic AI", desc: "Coding agents, tool use and multi-step workflows, with checks the model cannot skip.", tech: ["MCP", "LangGraph", "LSP", "Subagents"] },
+    { figure: "citations", title: "LLMs and RAG", desc: "Answers grounded in databases and documents, with the source or the SQL attached.", tech: ["pgvector", "Qdrant", "LangChain", "Text to SQL"] },
+    { figure: "network", title: "Machine learning", desc: "Deep learning and classical models, from the maths to a working explanation.", tech: ["PyTorch", "Transformers", "Hugging Face", "Scikit-learn"] },
+    { figure: "cabinet", title: "Evaluation and MLOps", desc: "Frozen test sets, streaming data and automated releases for AI in production.", tech: ["Pytest", "Docker", "Kafka", "GitHub Actions"] },
   ] satisfies { figure: FigureName; title: string; desc: string; tech: string[] }[],
 
   featuredProjects,

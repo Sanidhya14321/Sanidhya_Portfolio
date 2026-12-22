@@ -23,7 +23,7 @@ const N = KEYS.length;
 
 const SCREEN = { w: 206, h: 122, x: 2, y: -58, z: 25 };
 const MAT = { x0: 236, y0: -8, x1: 306, y1: 78 };
-const LINES = ["hello, world", "ask your data", "ship the agent", "test the agent"];
+const LINES = ["hello, model", "ask your data", "ship the agent", "run the evals"];
 
 const TURN = N, CX = N + 1, CY = N + 2, CLICK = N + 3;
 

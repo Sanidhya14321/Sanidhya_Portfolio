@@ -406,4 +406,64 @@ const ticket = (): Drawing => ({
   },
 });
 
-export const drawings = { sources, stamp, plugins, answer, microphone, timeline, clapper, green, mutants, quiz, debate, compass, paper, ticket };
+/** CRMind: the pages a search returned; the one that is cited steps up, and the answer marks it. */
+const citations = (): Drawing => {
+  const at = range(4, (i): V2 => [-84 + i * 32, -i * 14]);
+  let cited = 1;
+  return {
+    bounds: [[-84, -42, 0, 68, 0, 104], [-88, 14, -5, 62, 74, 0]],
+    rest: [0, 18, 0, 0],
+    aim(p) {
+      const d = at.map(([x, y]) => Math.abs(p.wall(y)[0] - x - 28));
+      cited = d.indexOf(Math.min(...d));
+      return d.map((_, i) => (i === cited ? 28 : 0));
+    },
+    draw(pen, v) {
+      for (const i of [3, 2, 1, 0]) {
+        const on = i === cited, sheet = upright(at[i][1], at[i][0], v[i]);
+        pen.solid(sheet, rect(0, 0, 56, 74, 4), -3, 0, on ? "sil hi" : "sil", 0);
+        pen.text(sheet, 7, 55, 0, 15, `[${i + 1}]`, on ? "ink" : "ink faint");
+        [42, 36, 42, 26].forEach((len, k) => pen.line(sheet, [[7, 44 - k * 10], [7 + len, 44 - k * 10]], 0, on && k === 1 ? "nf hi" : "nf"));
+      }
+      pen.solid(flat(0), rect(-88, 14, 62, 74, 7), -5, 0, "sil hi");
+      const answer = page(0, 0, 44);
+      [84, 98, 72, 90].forEach((len, k) => {
+        const y = 19 - k * 13, on = k === cited;
+        pen.line(answer, [[-78, y], [-78 + len, y]], 0, on ? "nf hi" : "nf");
+        pen.text(answer, 36, y - 3, 0, 9, `[${k + 1}]`, on ? "ink" : "ink faint");
+      });
+    },
+  };
+};
+
+/** AI Mastery Hub: a small neural network; the unit under the pointer fires through its weights. */
+const network = (): Drawing => {
+  const nodes = [3, 5, 5, 2].flatMap((n, layer) => range(n, (i) => ({ layer, x: layer * 52 - 78, y: (i - (n - 1) / 2) * 27 })));
+  const weight = (a: number, b: number) => 0.25 + 0.75 * Math.abs(Math.sin(a * 2.3 + b * 1.7));
+  const edges = nodes.flatMap((p, a) => nodes.flatMap((q, b) => (q.layer === p.layer + 1 ? [[a, b]] : [])));
+  const order = nodes.map((_, i) => i).sort((a, b) => nodes[a].x + nodes[a].y - nodes[b].x - nodes[b].y);
+  let lit = 5;
+  const fire = () => nodes.map((q, i) => (i === lit ? 26 : Math.abs(q.layer - nodes[lit].layer) === 1 ? 16 * weight(Math.min(i, lit), Math.max(i, lit)) : 0));
+  return {
+    bounds: [[-96, -70, -6, 96, 70, 24]],
+    rest: fire(),
+    aim(p) {
+      const [x, y] = p.floor(12), d = nodes.map((q) => Math.hypot(x - q.x, y - q.y));
+      lit = d.indexOf(Math.min(...d));
+      return fire();
+    },
+    draw(pen, v) {
+      pen.solid(flat(0), rect(-96, -70, 96, 70, 10), -6, 0);
+      const at = (i: number): V3 => [nodes[i].x, nodes[i].y, v[i] + 8];
+      const live = ([a, b]: number[]) => a === lit || b === lit;
+      for (const edge of [...edges.filter((e) => !live(e)), ...edges.filter(live)]) pen.path3(edge.map(at), live(edge) ? "nf hi" : "nf lo");
+      for (const i of order) {
+        const { x, y } = nodes[i];
+        pen.path3([[x, y, 0], [x, y, v[i]]], "nf");
+        pen.shell(range(9, (k) => (k / 8) * Math.PI).flatMap((t) => oval(x, y, 8 * Math.sin(t) + 0.01, undefined, 20).map(([a, b]): V3 => [a, b, v[i] + 8 - 8 * Math.cos(t)])), i === lit ? "fill" : v[i] > 1 ? "sil hi" : "sil");
+      }
+    },
+  };
+};
+
+export const drawings = { citations, network, sources, stamp, plugins, answer, microphone, timeline, clapper, green, mutants, quiz, debate, compass, paper, ticket };

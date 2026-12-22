@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 export const siteUrl = "https://sanidhyavats.me";
-export const siteTitle = "Sanidhya Vats — Full Stack Developer & ML Engineer";
-export const siteDescription = "Portfolio of Sanidhya Vats, a full-stack developer and AI/ML engineer in Delhi. Explore coding agents, data pipelines, infrastructure tools, and community leadership.";
+export const siteTitle = "Sanidhya Vats — AI & Machine Learning Engineer";
+export const siteDescription = "Portfolio of Sanidhya Vats, an AI and machine learning engineer in Delhi. Explore coding agents, LLM and RAG systems, deep learning lessons, and AI evaluation tools.";
 
 export function pageMetadata(title: string, description: string, path: string): Metadata {
   return {

@@ -102,7 +102,7 @@ export default function ManifestoSection() {
                 color: "rgba(232, 228, 220, 0.85)",
               }}
             >
-              Harvest and GoHarness test their own changes. LinkIQ and SynapseIQ show the SQL behind every answer. EvalCore decides whether an AI app is ready to ship.
+              Harvest and GoHarness test their own changes. LinkIQ and CRMind show the evidence behind an answer. EvalCore decides whether an AI app is ready to ship.
             </p>
           </div>
 

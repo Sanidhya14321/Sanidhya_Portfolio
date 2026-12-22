@@ -45,20 +45,25 @@ test("route veil waits for a delayed destination, then releases navigation", asy
   await expect(veil).toBeHidden();
 });
 
-test("event previews finish after rapid selection and support keyboard input", async ({ page }) => {
+test("event prints settle after rapid browsing and support keyboard input", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator(".loader-overlay")).toHaveCount(0);
-  const rows = page.locator('#events li[role="button"]');
-  await rows.nth(1).hover();
-  await rows.nth(3).hover();
-  await expect(rows.nth(3)).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator('#events svg[role="img"]')).toHaveAttribute("aria-label", (await rows.nth(3).locator("h3").textContent())!);
-  await rows.nth(2).focus();
+  const buttons = page.locator("#events .event-index button");
+  const fallen = page.locator('#events .event-print[data-down="true"]');
+  await page.locator("#events .event-stage").scrollIntoViewIfNeeded();
+  await buttons.nth(1).hover();
+  await buttons.nth(4).hover();
+  await buttons.nth(3).hover();
+  await expect(buttons.nth(3)).toHaveAttribute("aria-pressed", "true");
+  await expect(fallen).toHaveCount(3);
+  await expect(page.locator('#events .event-note[data-active="true"] h3')).toHaveText((await buttons.nth(3).getAttribute("aria-label"))!);
+  const stage = (await page.locator("#events .event-stage").boundingBox())!;
+  await page.mouse.move(stage.x + stage.width * 0.1, stage.y + stage.height / 2);
+  await expect(fallen).toHaveCount(0);
+  await buttons.nth(2).focus();
   await page.keyboard.press("Enter");
-  await expect(rows.nth(2)).toHaveAttribute("aria-pressed", "true");
-  const clip = await page.locator("#events g[clip-path]").getAttribute("clip-path");
-  const clipId = clip!.slice(5, -1);
-  await expect.poll(() => page.locator(`#${clipId} .path`).first().evaluate(element => getComputedStyle(element).transform)).toMatch(/matrix\(1, 0, 0, 1, 0, 0\)|none/);
+  await expect(buttons.nth(2)).toHaveAttribute("aria-pressed", "true");
+  await expect(fallen).toHaveCount(2);
 });
 
 test("continuous decoration pauses when outside the viewport", async ({ page }) => {

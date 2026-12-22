@@ -433,17 +433,11 @@ export const projects = [...featuredProjects, ...allProjects];
    ───────────────────────────────────────────────────────────────────────────
    Used by: 
    - components/sections/EventsSection.tsx
-   - components/ui/connoisseur-stack-interactor.tsx
+   - components/ui/EventDrawer.tsx
    
    Properties:
    - num: "01", "02", ... (Index label shown in the list & archive card)
    - name: Event name (Uppercase title)
-   - clipId: Architectural GSAP SVG mask pattern. Available geometric presets:
-       • "clip-bento"    (Bento architectural matrix)
-       • "clip-quadrant" (Quadrant matrix with accent pillars)
-       • "clip-matrix"   (3x3 high-visibility grid)
-       • "clip-portal"   (Architectural triptych with panoramic hero)
-       • "clip-prisms"   (Modernist 4-column slices)
    - image: Image path from public directory (e.g. "/my_pics/...")
    - role: Role badge (e.g. "ORGANIZER & HOST", "HEAD OF TECH & JURY", etc.)
    - date: Year / Timeline (e.g. "2024", "2023")
@@ -453,7 +447,6 @@ export const projects = [...featuredProjects, ...allProjects];
 export type PortfolioEvent = {
   num: string;
   name: string;
-  clipId: "clip-bento" | "clip-quadrant" | "clip-matrix" | "clip-portal" | "clip-prisms" | string;
   image: string;
   role: string;
   date: string;
@@ -465,7 +458,6 @@ export const eventsData: PortfolioEvent[] = [
   {
     num: "01",
     name: "KAGGLE DAYS",
-    clipId: "clip-matrix",
     image: "/my_pics/Kaggle-days_Meetup.jpeg",
     role: "ORGANIZER",
     date: "2025",
@@ -475,7 +467,6 @@ export const eventsData: PortfolioEvent[] = [
   {
     num: "02",
     name: "GEEK ROOM 3.0",
-    clipId: "clip-quadrant",
     image: "/my_pics/GR-Meetup-3.0.jpeg",
     role: "ORGANIZER",
     date: "2026",
@@ -485,7 +476,6 @@ export const eventsData: PortfolioEvent[] = [
   {
     num: "03",
     name: "HACKSMART 2026",
-    clipId: "clip-portal",
     image: "/my_pics/hacksmart.jpeg",
     role: "ORGANIZER & MENTOR",
     date: "2026",
@@ -495,7 +485,6 @@ export const eventsData: PortfolioEvent[] = [
   {
     num: "04",
     name: "BUILD-UP IDEATHON",
-    clipId: "clip-bento",
     image: "/my_pics/Build-Up_Ideathon.jpeg",
     role: "ORGANIZER & HOST",
     date: "2026",
@@ -505,7 +494,6 @@ export const eventsData: PortfolioEvent[] = [
   {
     num: "05",
     name: "GEEK ROOM 2.0",
-    clipId: "clip-prisms",
     image: "/my_pics/GR-Meetup-2.0.jpeg",
     role: "ORGANIZER",
     date: "2025",
